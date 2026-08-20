@@ -24,6 +24,7 @@ has its own process, terminal state, focus, and resize behavior.
 
 - [[Installation]]: install dependencies, configure, build, and run tests.
 - [[Usage]]: learn the controls, wizard, templates, and session lifecycle.
+- [[Screenshots]]: view the English workspace, menu, and wizard captures.
 - [[Configuration]]: define local terminals, SSH connections, and layouts.
 - [[Architecture]]: understand the PTY, screen, layout, and FreeVision layers.
 - [[Development]]: work on the source tree and run the regression suite.
