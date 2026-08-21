@@ -34,24 +34,37 @@ make test
 ```
 
 The tests launch isolated PTYs and exercise pane operations, large terminal
-sizes, xterm and tmux mouse input, focus routing, session restore, configured
-terminals, INI and SQLite templates, the wizard, language switching, and
-window controls.
+sizes, xterm and tmux mouse input, focus routing, cursor handling, session
+restore, system configuration, window classes, profiles, named multi-session
+detach/attach, the configurable prefix key, editable window titles, the wizard,
+language switching, and window controls. The legacy `[template.*]` and SQLite
+template paths are still covered by `template_test.py` and `sqlite_test.py`.
 
-Individual tests can be run directly:
+The Makefile `TESTS` list is:
 
 ```sh
 python3 test/drive_test.py
 python3 test/large_screen_test.py
 python3 test/mouse_test.py
+SUPERTERM_TEST_TERM=tmux-256color python3 test/mouse_test.py
+python3 test/mouse_focus_test.py
 python3 test/restore_test.py
 python3 test/sysconfig_test.py
-python3 test/template_test.py
-python3 test/sqlite_test.py
+python3 test/template_test.py        # legacy templates
+python3 test/sqlite_test.py          # legacy SQLite templates
 python3 test/wizard_test.py
 python3 test/language_test.py
 python3 test/window_test.py
+python3 test/cursor_test.py
+python3 test/wclass_test.py          # window classes
+python3 test/profile_test.py         # profiles
+python3 test/multisession_test.py    # named detachable sessions
+python3 test/prefix_test.py          # configurable prefix key
+python3 test/title_test.py           # editable window titles
 ```
+
+The `test/` directory also contains `detach_test.py` for the detach/attach
+lifecycle.
 
 ## Change Guidelines
 

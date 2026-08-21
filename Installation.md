@@ -19,9 +19,45 @@ Remote terminal requirements:
 - `openssh-client` for SSH connections.
 - `sshpass` only when password authentication is explicitly configured.
 
+## Prebuilt packages
+
+Prebuilt v2.1 packages are attached to the release page:
+<https://github.com/garacil/superterm/releases/tag/v2.1>. Every package installs
+`/usr/bin/superterm` plus documentation and examples; the only runtime
+dependency is glibc.
+
+Arch and derivatives (`superterm-2.1-1-x86_64.pkg.tar.zst`):
+
+```sh
+sudo pacman -U superterm-2.1-1-x86_64.pkg.tar.zst
+```
+
+Debian/Ubuntu (`superterm_2.1_amd64.deb`):
+
+```sh
+sudo apt install ./superterm_2.1_amd64.deb   # or: sudo dpkg -i superterm_2.1_amd64.deb
+```
+
+Fedora/RHEL/openSUSE (`superterm-2.1-1.x86_64.rpm`):
+
+```sh
+sudo dnf install ./superterm-2.1-1.x86_64.rpm   # or: sudo rpm -i superterm-2.1-1.x86_64.rpm
+```
+
+Generic tarball (`superterm-2.1-gnu-x86_64.tar.gz`, verify with the companion
+`.sha256`):
+
+```sh
+sha256sum -c superterm-2.1-gnu-x86_64.tar.gz.sha256
+tar xzf superterm-2.1-gnu-x86_64.tar.gz
+./superterm-2.1/superterm
+```
+
 ## Configure and Build
 
-The project includes a self-contained POSIX `configure` script. It is not
+The project includes a self-contained POSIX `configure` script (not generated
+by GNU Autoconf). It builds from a clean checkout on any architecture that has a
+native Free Pascal compiler.
 
 ```sh
 ./configure
