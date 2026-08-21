@@ -4,6 +4,21 @@
 It provides a Turbo Vision-style window and pane interface while every visible
 pane remains a real PTY-backed terminal.
 
+Since **3.0**, every session is a client/server pair from the moment it
+starts: the terminal you see is just the first attached client. The entire
+workspace -- typing into panes, capturing any amount of scrollback, opening,
+closing, focusing, renaming, resizing and re-tiling windows -- can be driven
+from any other shell, script or automation tool, with every command and flag
+accepted **in English and in Spanish**. Several clients can stay attached to
+one session at the same time, each seeing everything live. See [[CLI]].
+
+```sh
+superterm send prod:2 tail -f /var/log/syslog    # type into any pane
+superterm capture prod:2 --history | grep ERROR  # dump the whole scrollback
+superterm nueva prod --comando htop -t Monitor   # the same CLI, en espanol
+superterm organize prod grid                     # re-tile every window
+```
+
 ![superterm showing four PTY-backed panes](four-pane.png)
 
 The screenshot shows one workspace divided into four terminal panes. Each pane
@@ -20,6 +35,18 @@ has its own process, terminal state, focus, and resize behavior.
   `postconnect`, `shell`, `cwd`, `scrollback`, and a default window `title`.
 - Profiles (`[profile.*]`): named workspaces of windows and pane layouts whose
   panes reference window classes.
+- Always-server sessions (3.0): every launch starts a session server and the
+  visible terminal attaches as its first client, so the control CLI works
+  from the very first second. `[session] server=detach` restores the
+  classic detach-only flow.
+- A bilingual control CLI (3.0): `list/listar`, `send/enviar`,
+  `capture/capturar`, `kill/matar` plus full window management
+  (`new/nueva`, `close/cerrar`, `focus/foco`, `rename/renombrar`,
+  `resize/tamano`, `minimize/minimizar`, `restore/restaurar`,
+  `zoom/ampliar`, `organize/organizar`). See [[CLI]].
+- True multi-user sessions (3.0): up to 8 clients attached at once with
+  output broadcast, live window events, smallest-size negotiation and
+  flow control so a slow client never stalls the session.
 - Named detachable sessions: each detach creates a background session under
   `~/.superterm/sessions/`, kept alive by a per-user session server. Reattach
   with `superterm --attach`, the `Ctrl-Q s` picker, or the startup picker;

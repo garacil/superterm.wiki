@@ -88,6 +88,26 @@ represent vertical and horizontal splits with a ratio. The current runtime
 supports up to 16 panes and keeps layout leaves aligned with PTY-backed pane
 state.
 
+## Client/Server Sessions (3.0)
+
+Since 3.0 the session server is not an afterthought of detaching: the
+launcher builds the workspace, forks the server, hands it the PTYs and
+attaches to it as the first client. The server owns the PTY masters, the
+VT parsers and the scrollback; clients own only windows and input.
+
+- Control requests (`list`, `send`, `capture`, window operations) travel
+  over ephemeral socket connections that answer and close without taking
+  an interactive slot, so the CLI works while clients are attached.
+- Up to 8 clients share one session. Output and pane exits are broadcast;
+  layout, title, focus, new-pane and kill-pane changes are re-broadcast
+  as server events; each pane is sized to the smallest client request.
+- Writes to clients are buffered and never block the server: output is
+  paused by flow control while a client catches up, and a client that
+  makes no progress for a grace period is dropped.
+- The wire protocol is append-only with tolerant tails: a pre-3.0 client
+  attaches exclusively and is never sent frames it cannot parse, and a
+  pre-3.0 server simply ignores the new frames.
+
 ## Session Boundary
 
 Activating a profile recreates the target runtime, terminating the client's own

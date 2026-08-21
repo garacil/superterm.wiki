@@ -92,6 +92,48 @@ default that opens on startup.
 
 ![The profile manager](profiles.png)
 
+## Driving a Session from the Command Line (3.0)
+
+Every session is a server from launch, so any other shell can control it
+while you work (or with nobody attached at all):
+
+```sh
+superterm list                    # sessions: NAME PROFILE PANES CLIENTS CREATED
+superterm list work               # panes: title, type, target, live command...
+superterm send work:2 make test   # type into pane 2 (Enter appended)
+superterm send work:2 -k C-c      # send named keys: C-c, F5, Up, Esc...
+superterm capture work:2 -H       # whole scrollback as pipe-clean UTF-8
+superterm new work --cmd htop -t Monitor --right
+superterm focus work:Monitor && superterm send . q -n
+superterm organize work grid
+superterm kill work
+```
+
+Every command and flag is also accepted in Spanish (`listar`, `enviar`,
+`capturar`, `nueva`, `cerrar`, `foco`, `renombrar`, `tamano`, `minimizar`,
+`restaurar`, `ampliar`, `organizar`, `matar`), and `--ayuda` works
+everywhere. Targets are `SESSION`, `SESSION:PANE` (1-based index or a
+unique title substring) or `.` for the only live session. See [[CLI]] for
+the full bilingual reference.
+
+Sessions are named automatically at launch: `--session NAME`, else the
+active profile name, else `session`, adding `-2`/`-3` on collision.
+Detaching with the prefix + `d` is instant (no name dialog). Alt-X closes
+the session (the server saves `session.ini` first); Alt-Q closes it
+without saving; killing the client process leaves the session running.
+`[session] server=detach` in the configuration restores the classic
+detach-only behaviour.
+
+## Multi-User Sessions (3.0)
+
+Up to 8 clients can attach to the same session -- run `superterm --attach`
+from several terminals. Output is broadcast to everyone; opening, closing,
+renaming, focusing and re-tiling windows propagates live to every client;
+each pane runs at the smallest terminal size requested among the attached
+clients, tmux-style. A slow client briefly pauses output through flow
+control, and a stalled one is disconnected after a grace period so it can
+never block the session. Pre-3.0 clients still attach exclusively.
+
 ## Detachable Sessions
 
 `Ctrl-Q d` (or `Sessions -> Detach...`) detaches the current workspace under a

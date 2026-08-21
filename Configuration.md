@@ -38,6 +38,7 @@ language=en
 palette=color
 
 [session]
+server=always
 autosave=1
 autorestore=1
 default_profile=daily
@@ -72,6 +73,12 @@ migrated to Ctrl-Q so it does not collide with a remote tmux; write
   `color`. Also switchable at runtime via `Options -> Color palette`.
 
 ### [session]
+
+- `server=always` (default since 3.0) starts a session server on every
+  launch; the visible terminal attaches to it as a client and the whole
+  workspace can be driven with the control CLI ([[CLI]]). `server=detach`
+  restores the classic behaviour where the server only exists after
+  detaching with the prefix + `d`.
 
 - `autosave=1` (default) saves the fallback session on exit.
 - `autorestore=1` (default) restores `~/.superterm/session.ini` at startup when

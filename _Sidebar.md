@@ -3,6 +3,7 @@
 - [[Home]]
 - [[Installation]]
 - [[Usage]]
+- [[CLI]]
 - [[Configuration]]
 - [[Screenshots]]
 - [[Architecture]]
