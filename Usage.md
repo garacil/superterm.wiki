@@ -73,19 +73,47 @@ The wizard collects all pane entries before replacing the current runtime. If
 you cancel it, the existing panes remain unchanged. Commands run under the
 configured login shell and are intentionally not parsed or validated.
 
-## Templates, Sessions, and Windows
+## Window Classes
 
-Templates are named profiles. Each template contains sessions, each session
-contains windows, and each window contains one or more terminal panes.
+A window class is a reusable, named pane definition: a structured SSH target
+(host, user, port, key, optional password) or a free command, plus an optional
+command to run once connected. Open `Classes -> Manage classes...` to create,
+edit, duplicate, or delete them. Classes are stored in
+`~/.superterm/superterm.ini` and can also be edited by hand.
 
-Use the `Templates`, `Sessions`, and `Windows` menus to switch the active
-runtime. Switching recreates the selected template's PTYs. The default
-template, session, and window can be selected in user configuration.
+![The window class manager](classes.png)
 
-## Language
+## Profiles
 
-The default interface is English. Select `Language` or `Idioma` to switch
-between English and Spanish. The choice is saved in the user configuration.
+A profile is a named workspace: a set of windows, each with a pane layout whose
+panes reference window classes. Open `Profiles -> Manage profiles...` to
+activate a profile, save the current layout as a new one, rename, or set the
+default that opens on startup.
+
+![The profile manager](profiles.png)
+
+## Detachable Sessions
+
+`Ctrl-Q d` (or `Sessions -> Detach...`) detaches the current workspace under a
+name; its shells and SSH connections keep running in the background. Reattach
+with `superterm --attach`, `Ctrl-Q s`, or the startup picker when live sessions
+exist. `superterm --list-sessions` prints them for scripts.
+
+![The session picker listing live detached sessions](sessions.png)
+
+The Sessions menu gathers detach, attach/manage, save, and the quick wizard:
+
+![The Sessions menu](session-menu.png)
+
+## Options: Language and Palette
+
+The default interface is English. Under `Options`, `Language` / `Idioma`
+switches between English and Spanish, `Color palette` chooses the classic
+color, black-and-white, or monochrome theme, and the autosave/autorestore
+toggles control session persistence. Every choice is saved in the user
+configuration.
+
+![The Options menu with the color palette submenu](options.png)
 
 ## Saving and Restoring
 
