@@ -19,6 +19,12 @@ superterm nueva prod --comando htop -t Monitor   # the same CLI, en espanol
 superterm organize prod grid                     # re-tile every window
 ```
 
+![Two clients attached to one session, driven from the CLI](multiuser.png)
+
+Two clients attached to the same session; the Python output was injected
+from a third shell with `superterm send`. One capture per 3.0 feature on
+the [[Screenshots]] page.
+
 ![superterm showing four PTY-backed panes](four-pane.png)
 
 The screenshot shows one workspace divided into four terminal panes. Each pane

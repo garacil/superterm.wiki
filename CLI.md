@@ -9,6 +9,8 @@ Spanish**, case-insensitively and ignoring accents; messages follow the
 
 La versión en español está en la segunda mitad de este documento.
 
+![A workspace driven from the CLI](cli-windows.png)
+
 ---
 
 ## English

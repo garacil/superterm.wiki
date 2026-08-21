@@ -1,5 +1,36 @@
 # Screenshots
 
+## superterm 3.0 — one capture per feature
+
+**True multi-user sessions.** Two clients attached to the same session:
+everything typed in client A (left) appears live in client B (right),
+including the `print` injected from a third shell with the control CLI:
+
+![Two clients attached to one session](multiuser.png)
+
+**Window management from the command line.** This workspace was built
+entirely from another shell — panes opened with `nueva`, renamed with
+`renombrar`, re-tiled with `organizar rejilla`, the Python expression typed
+with `send` — while the attached client watched it happen live:
+
+![A workspace driven from the CLI](cli-windows.png)
+
+**Session and pane listing.** Live command, terminal size, scrollback lines
+and focus flags per pane; an English command produces Spanish output when
+the UI language is Spanish, and `listar` works everywhere:
+
+![Session and pane listing](cli-list.png)
+
+**Send and capture.** Typing into a pane and dumping its screen — or its
+entire scrollback — from another shell, pipe-clean UTF-8:
+
+![Send and capture round-trip](cli-send-capture.png)
+
+**Bilingual CLI.** Every command and flag is accepted in English and in
+Spanish, and the help follows your configured language:
+
+![The CLI help in Spanish](cli-help.png)
+
 All captures use the classic Turbo Pascal palette. Every visible pane is a real
 PTY-backed terminal; the frames, menus and dialogs are drawn by the vendored
 Free Vision UI.

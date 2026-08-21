@@ -136,8 +136,9 @@ never block the session. Pre-3.0 clients still attach exclusively.
 
 ## Detachable Sessions
 
-`Ctrl-Q d` (or `Sessions -> Detach...`) detaches the current workspace under a
-name; its shells and SSH connections keep running in the background. Reattach
+`Ctrl-Q d` (or `Sessions -> Detach...`) disconnects the client instantly —
+the session already has its name from launch — and its shells and SSH
+connections keep running in the background. Reattach
 with `superterm --attach`, `Ctrl-Q s`, or the startup picker when live sessions
 exist. `superterm --list-sessions` prints them for scripts.
 
