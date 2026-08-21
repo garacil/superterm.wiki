@@ -52,8 +52,8 @@ window geometry shows the same adaptive layout more clearly.
 
 ## Session Wizard
 
-Open `Session -> New session wizard`. In Spanish mode use
-`Sesion -> Asistente nueva sesion`.
+Open `Sessions -> Quick session wizard...`. In Spanish mode use
+`Sesiones -> Asistente de sesion rapida...`.
 
 For each of one to four panes, enter a connection command and an optional
 command to run after it starts:
@@ -65,9 +65,9 @@ Connection command: ssh -tt alice@prod.example.com
 After connecting:   tmux new-session -A -s alice-prod
 ```
 
-The wizard is intended for quick workspaces. It does not edit INI or SQLite
-templates and does not store credentials. Use a named template for a workspace
-that must be reproducible across restarts.
+The wizard is intended for quick workspaces. It does not edit the INI and does
+not store credentials. Use a window class or a profile for a workspace that must
+be reproducible across restarts.
 
 The wizard collects all pane entries before replacing the current runtime. If
 you cancel it, the existing panes remain unchanged. Commands run under the

@@ -1,47 +1,68 @@
 # Screenshots
 
-## Four-Pane Workspace
+All captures use the classic Turbo Pascal palette. Every visible pane is a real
+PTY-backed terminal; the frames, menus and dialogs are drawn by the vendored
+Free Vision UI.
 
-The following capture shows a workspace split into four terminal panes. The
-layout is rendered by the FreeVision UI, while each pane remains an independent
-PTY-backed terminal.
+## Four-pane workspace
+
+A developer workspace split into four independent panes: an SSH session to a
+production host, a live system dashboard, a colored API log, and a Git history
+in a local checkout. Each pane keeps its own process, terminal state, focus and
+resize behavior.
 
 ![Four-pane superterm workspace](four-pane.png)
 
-The controls and pane behavior shown here are covered by the regression suite,
-including split creation, focus routing, resizing, window operations, and
-terminal input.
+## Window classes
 
-## Session Wizard
+A window class captures how a terminal connects: a structured SSH target
+(host, user, port, key) or a free command, plus an optional command to run once
+connected. Classes are edited in the app and stored in `~/.superterm/superterm.ini`.
 
-The wizard is designed for quickly launching one to four panes. It accepts a
-connection command for each pane and an optional command to run after the
-connection starts.
+![The window class manager listing SSH and local classes](classes.png)
 
-Open it from `Session -> New session wizard`:
+## Profiles
 
-![The Session menu with New session wizard selected](session-menu.png)
+A profile is a named collection of windows and panes — a repeatable workspace.
+Activate one, save the current layout as a new profile, or mark one as the
+default that opens on startup.
 
-![The session wizard in the English interface](wizard.png)
+![The profile manager with a default profile marked](profiles.png)
 
-The first dialog asks for the number of windows, from one to four. Each window
-then asks for a connection command and an optional command to feed to the
-connection after it starts. The dialog uses a high-contrast blue palette and
-horizontal button shadows so labels and controls remain readable in a normal
-terminal window. Key-based SSH authentication is recommended.
+## Named detachable sessions
 
-Use the wizard for temporary workspaces. Use a named INI or SQLite template
-when the layout and commands must be reproducible across restarts.
+Detach a running workspace (`Ctrl-Q d`) and it keeps its shells and SSH
+connections alive in the background under a name. `superterm --attach` (or
+`Ctrl-Q s`) shows the picker to reattach, delete, or start a new session.
 
-## Capturing a New Image
+![The session picker listing two live detached sessions](sessions.png)
 
-Screenshots can be refreshed whenever the UI changes. Capture a representative
-workspace that shows:
+## Session menu
 
-- The menu bar and status line.
-- At least two focused or split panes.
-- A local command or SSH session with visible output.
-- The terminal dimensions and window borders.
+The Sessions menu gathers detach, attach/manage, save, and the quick wizard.
+Accelerators and shortcuts are shown on the right of each entry.
 
-Keep screenshots free of passwords, private keys, access tokens, host secrets,
-and personal command history before adding them to the public wiki.
+![The Sessions menu open](session-menu.png)
+
+## Quick session wizard
+
+The wizard launches one to four panes without editing a file. It asks for the
+number of panes, then a connection command for each and an optional command to
+run once connected. Use it for temporary workspaces; use a class or profile when
+the layout must be reproducible.
+
+![The session wizard asking for a connection command](wizard.png)
+
+## Color palette
+
+The Options menu switches between the classic color palette, black-and-white,
+and monochrome, and toggles autosave and autorestore. The choice is persisted.
+
+![The Options menu with the color palette submenu](options.png)
+
+## Refreshing these images
+
+The screenshots are generated deterministically from the real TUI output, so
+they can be regenerated whenever the interface changes. Keep them free of
+passwords, private keys, tokens, host secrets, and personal command history
+before publishing.
