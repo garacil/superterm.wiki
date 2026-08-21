@@ -44,6 +44,20 @@ leaving the client does not close local shells or remote SSH connections.
 | `src/st_keys.pas` | FreeVision key codes to terminal escape sequences |
 | `src/st_debug.pas` | Optional runtime logging |
 
+## Platform Layer
+
+superterm builds and runs natively on GNU/Linux and macOS (Apple Silicon and
+Intel) from the same source tree. Both are POSIX systems, so the UI, VT engine,
+layout, configuration, and detach/attach server are shared without change. The
+only platform-conditional unit is the PTY/process layer (`src/st_pty.pas`),
+selected at compile time with `{$IFDEF DARWIN}`:
+
+- **GNU/Linux** allocates the PTY with `posix_openpt`/`grantpt`/`unlockpt`/`ptsname`
+  and reads process titles and cwd from `/proc`.
+- **macOS** allocates it with BSD `openpty` + `login_tty` and reads process titles
+  and cwd with `libproc`/`sysctl`. Free Pascal auto-defines `DARWIN` on a macOS
+  host, so no special build flag is required.
+
 ## FreeVision Overlay
 
 `vendor/fv322/` contains the project-local FreeVision units. The build places

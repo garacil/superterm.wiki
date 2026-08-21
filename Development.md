@@ -76,5 +76,8 @@ lifecycle.
 
 ## Platform Boundary
 
-The supported native platform is GNU/Linux/POSIX. A native Windows port would need
-a ConPTY backend and Windows-specific process, resize, signal, and path code.
+The supported native platforms are GNU/Linux and macOS (both POSIX), built from
+the same source tree. The only platform-conditional unit is `src/st_pty.pas`,
+which selects its PTY/process backend with `{$IFDEF DARWIN}`; every other unit is
+shared, so a change merged on one OS applies to both. A native Windows port would
+need a ConPTY backend and Windows-specific process, resize, signal, and path code.

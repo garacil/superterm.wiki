@@ -1,8 +1,8 @@
 # superterm
 
-`superterm` is a GNU/Linux terminal multiplexer written in Free Pascal. It provides
-a Turbo Vision-style window and pane interface while every visible pane remains
-a real PTY-backed terminal.
+`superterm` is a GNU/Linux and macOS terminal multiplexer written in Free Pascal.
+It provides a Turbo Vision-style window and pane interface while every visible
+pane remains a real PTY-backed terminal.
 
 ![superterm showing four PTY-backed panes](four-pane.png)
 
@@ -47,11 +47,14 @@ has its own process, terminal state, focus, and resize behavior.
 
 ## Current Scope
 
-The supported native platform is GNU/Linux, combining GNU userland and tools
-with the Linux kernel. The program uses POSIX PTYs, `fork`/`exec`, `/proc`,
-`select`, and the bundled FreeVision text UI. Windows would require a ConPTY
-backend and Windows-specific process and resize code. WSL is the practical way
-to run the current GNU/Linux build on Windows.
+The supported native platforms are GNU/Linux and macOS (Apple Silicon and
+Intel), both POSIX systems built from the same source tree. The program uses
+POSIX PTYs, `fork`/`exec`, `select`, and the bundled FreeVision text UI. The
+only platform-conditional unit is the PTY/process layer (`src/st_pty.pas`,
+selected with `{$IFDEF DARWIN}`): GNU/Linux reads process titles from `/proc`,
+while macOS uses `libproc`/`sysctl`. Windows would require a ConPTY backend and
+Windows-specific process and resize code; WSL is the practical way to run the
+GNU/Linux build on Windows.
 
 Detached sessions are owned by a per-user session server, so leaving the
 FreeVision client does not close local shells or remote SSH connections.

@@ -7,7 +7,7 @@ Build requirements:
 - Free Pascal Compiler 3.2.2 or a compatible Free Pascal 3.x release.
 - Free Pascal FV, FCL, and DB units.
 - GNU make.
-- GNU/Linux with `/proc` and POSIX PTY support.
+- A POSIX host: GNU/Linux (with `/proc`) or macOS (Apple Silicon or Intel).
 
 Test requirements:
 
@@ -24,7 +24,9 @@ Remote terminal requirements:
 Prebuilt v2.1 packages are attached to the release page:
 <https://github.com/garacil/superterm/releases/tag/v2.1>. Every package installs
 `/usr/bin/superterm` plus documentation and examples; the only runtime
-dependency is glibc.
+dependency is glibc. The current release ships x86_64 GNU/Linux packages; on
+macOS (or GNU/Linux on ARM) build from source with the steps below. An ARM
+build may be added to a future release.
 
 Arch and derivatives (`superterm-2.1-1-x86_64.pkg.tar.zst`):
 
@@ -93,6 +95,22 @@ The compatibility wrapper remains available:
 ./compile.sh
 ./compile.sh -B
 ```
+
+### macOS
+
+superterm builds from the same source tree on macOS (Apple Silicon and Intel).
+Install the Free Pascal compiler with Homebrew; `libsqlite3` already ships with
+the system, and Free Pascal auto-defines `DARWIN`, so the `configure` and `make`
+commands above are identical:
+
+```sh
+brew install fpc        # or: make install-deps   (auto-detects macOS/Homebrew)
+./configure
+make release
+```
+
+See [`docs/MACOS.md`](https://github.com/garacil/superterm/blob/main/docs/MACOS.md)
+for terminal setup (Terminal.app / iTerm2), mouse support, and platform notes.
 
 ## Run
 
