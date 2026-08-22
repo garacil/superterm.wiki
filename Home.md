@@ -30,6 +30,37 @@ the [[Screenshots]] page.
 The screenshot shows one workspace divided into four terminal panes. Each pane
 has its own process, terminal state, focus, and resize behavior.
 
+## What's New in 3.2
+
+**Every pane now renders in full fidelity, not just the maximized one.** 3.1
+gave a maximized pane the whole terminal so a rich TUI could render untouched;
+3.2 does the same for panes that are tiled or windowed. Truecolor, 256-colour
+palette indexes, real UTF-8 glyphs, emoji at their true two-column width, faint
+and concealed text all reach the terminal from a normal window. A pane is no
+longer flattened to one CP437 byte and 16 colours per cell. The vendored
+FreeVision is not modified: its grid is still drawn and decides what is visible.
+
+Alongside it: attributes no longer leak out of a full-screen application,
+`reset` clears the screen again, the alternate screen stays out of the
+scrollback, and window drags stopped resending the whole screen -- 13926 to
+1810 bytes per drag step, with frames coalesced when input is already waiting.
+
+Two new per-profile display options in the `Options` menu:
+
+- **Show contents while dragging** (default on). With it off you get a
+  wireframe drag: only the window outline moves and everything behind it stays
+  visible, so each step sends just the strip the outline vacates plus the one
+  it takes.
+- **Zoom transition** (default off). A short expanding and contracting outline
+  when `F5` maximizes or restores a pane:
+
+![F5 zoom transition](zoom-transition.gif)
+
+See the [3.2 release notes](https://github.com/garacil/superterm/releases/tag/v3.2)
+for every change. Upgrading: the session protocol moves to version 3, so a 3.2
+client refuses to attach to a daemon from an older release -- close any live
+session before installing.
+
 ## What It Provides
 
 - Vertical and horizontal pane splits with focus navigation and mouse support.
@@ -62,9 +93,10 @@ has its own process, terminal state, focus, and resize behavior.
 - A custom keyboard driver: a lone `Esc` reaches the pane (timeout-based, not
   held as an Alt prefix), with CSI/SS3 decoding and X10/SGR mouse support.
 - Editable, persistent window titles, saved in sessions and profiles.
-- A color palette selector (color, black-and-white, monochrome) plus 256-color
-  and truecolor sequences approximated to the 16-color palette; modern-CLI
-  glyphs render as CP437 so remote TUIs stay clean.
+- A color palette selector (color, black-and-white, monochrome) for the window
+  manager itself, and, since 3.2, full-fidelity pane rendering: 256-color and
+  truecolor sequences, UTF-8 glyphs and emoji are passed through to the
+  terminal exactly as the application sent them, in any pane.
 - English and Spanish application interfaces, switchable at runtime.
 - A quick session wizard for one to four ad-hoc panes.
 

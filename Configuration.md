@@ -41,6 +41,8 @@ palette=color
 server=always
 autosave=1
 autorestore=1
+dragcontent=1
+zoomanim=0
 default_profile=daily
 ```
 
@@ -83,7 +85,17 @@ migrated to Ctrl-Q so it does not collide with a remote tmux; write
 - `autosave=1` (default) saves the fallback session on exit.
 - `autorestore=1` (default) restores `~/.superterm/session.ini` at startup when
   no profile takes priority; set `0` for a fresh profile startup.
-- Both flags can also be toggled at runtime from the `Options` menu.
+- `dragcontent=1` (default) draws a window's contents while it is being
+  dragged. Set it to `0` for a wireframe drag: the window is hidden for the
+  gesture and only its outline moves, so the desktop and the windows behind it
+  stay visible through it, and each step sends just the strip the outline
+  vacates plus the one it takes -- about 29 cells per step on a 53x29 window
+  instead of redrawing the interior. Worth having on a slow or high-latency
+  link, or with a pane full of content.
+- `zoomanim=0` (default) makes `F5` switch instantly. Set it to `1` for a short
+  expanding and contracting outline between the pane and the full desktop,
+  about 350 ms. Purely cosmetic; the instant transition is the fast one.
+- All four flags can also be toggled at runtime from the `Options` menu.
 - `default_profile` names the profile activated at startup.
 - Legacy `default_template`, `default_session`, and `default_window` are still
   read to select the startup profile and window.
