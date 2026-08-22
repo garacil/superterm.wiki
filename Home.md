@@ -54,11 +54,13 @@ Two new per-profile display options in the `Options` menu:
 - **Zoom transition** (default off). A short expanding and contracting outline
   when `F5` maximizes or restores a pane.
 
-Below, a small window running `top` is maximized with `F5`: the pane is handed
-the whole terminal and `top` reflows into it, then `F5` brings the window back
-at the size it had. The expanding outline is the optional transition.
+Below, four windows share the desktop -- a log tailer, a `watch` on disk usage,
+`top` in the centre, and a fourth minimized to a title bar at the bottom. `F5`
+maximizes the focused pane and hands it the whole terminal, so `top` reflows
+into the full screen; `F5` again brings the desktop back with every window
+where it was. The expanding outline is the optional transition.
 
-![F5 maximizing a small window running top](zoom-transition.gif)
+![A superterm workspace, then F5 maximizing the centre pane](zoom-transition.gif)
 
 See the [3.2 release notes](https://github.com/garacil/superterm/releases/tag/v3.2)
 for every change. Upgrading: the session protocol moves to version 3, so a 3.2
