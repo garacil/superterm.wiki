@@ -1,5 +1,7 @@
 # superterm
 
+**Project site: [www.superterm.org](https://www.superterm.org)**
+
 `superterm` is a GNU/Linux and macOS terminal multiplexer written in Free Pascal.
 It provides a Turbo Vision-style window and pane interface while every visible
 pane remains a real PTY-backed terminal.

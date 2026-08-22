@@ -1,3 +1,3 @@
 Built for GNU/Linux and macOS with Free Pascal and FreeVision.
 
-[Back to the superterm repository](https://github.com/garacil/superterm)
+[Project site](https://www.superterm.org) · [Back to the superterm repository](https://github.com/garacil/superterm) · [Releases](https://github.com/garacil/superterm/releases)
