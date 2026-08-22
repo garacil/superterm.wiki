@@ -96,6 +96,38 @@ migrated to Ctrl-Q so it does not collide with a remote tmux; write
   expanding and contracting outline between the pane and the full desktop,
   about 350 ms. Purely cosmetic; the instant transition is the fast one.
 - All four flags can also be toggled at runtime from the `Options` menu.
+
+### [ui] desktop background
+
+- `background` names the picture drawn behind the windows, by file name
+  without the extension; `none` leaves the plain pattern and costs nothing.
+- `background_mode` is `center` (default), `tile`, `stretch` or `fit`. A
+  picture may name the layout it was made for, and choosing it from the menu
+  adopts that layout.
+- Pictures are plain text files searched in `$SUPERTERM_BACKGROUNDS`, then
+  `~/.superterm/backgrounds`, then the directory installed beside the binary,
+  then `/usr/local/share/superterm/backgrounds` and
+  `/usr/share/superterm/backgrounds`, then `backgrounds/` in a source
+  checkout. First match wins, so your own file shadows an installed one of the
+  same name, and a new file appears in the menu without rebuilding.
+
+A picture is a palette plus three parallel lines per row:
+
+```
+name: City at night
+name.es: Ciudad de noche
+mode: tile
+palette: 0E1430 1B2450 26325F FFD866
+>    333   33333
+:    111   22222
+.    000   00000
+```
+
+`>` is the glyph row: a space leaves the cell empty so the desktop shows
+through, `1` `2` `3` are the upper half, lower half and full block, `4` `5` `6`
+the light, medium and dark shades, anything else is literal. `:` and `.` give
+the foreground and background palette index of each cell, as `0`-`9`, `a`-`z`,
+then `A`-`Z`.
 - `default_profile` names the profile activated at startup.
 - Legacy `default_template`, `default_session`, and `default_window` are still
   read to select the startup profile and window.

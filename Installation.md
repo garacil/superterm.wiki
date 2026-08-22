@@ -21,39 +21,46 @@ Remote terminal requirements:
 
 ## Prebuilt packages
 
-Prebuilt v3.2 packages are attached to the release page:
-<https://github.com/garacil/superterm/releases/tag/v3.2>. Every package installs
+Prebuilt v3.3 packages are attached to the release page:
+<https://github.com/garacil/superterm/releases/tag/v3.3>. Every package installs
 `/usr/bin/superterm` plus documentation and examples; the only runtime
 dependency is glibc. The current release ships x86_64 GNU/Linux packages; on
 macOS (or GNU/Linux on ARM) build from source with the steps below. An ARM
 build may be added to a future release.
 
-Arch and derivatives (`superterm-3.2-1-x86_64.pkg.tar.zst`):
+Arch and derivatives (`superterm-3.3-1-x86_64.pkg.tar.zst`):
 
 ```sh
-sudo pacman -U superterm-3.2-1-x86_64.pkg.tar.zst
+sudo pacman -U superterm-3.3-1-x86_64.pkg.tar.zst
 ```
 
-Debian/Ubuntu (`superterm_3.2_amd64.deb`):
+Debian/Ubuntu (`superterm_3.3_amd64.deb`):
 
 ```sh
-sudo apt install ./superterm_3.2_amd64.deb   # or: sudo dpkg -i superterm_3.2_amd64.deb
+sudo apt install ./superterm_3.3_amd64.deb   # or: sudo dpkg -i superterm_3.3_amd64.deb
 ```
 
-Fedora/RHEL/openSUSE (`superterm-3.2-1.x86_64.rpm`):
+Fedora/RHEL/openSUSE (`superterm-3.3-1.x86_64.rpm`):
 
 ```sh
-sudo dnf install ./superterm-3.2-1.x86_64.rpm   # or: sudo rpm -i superterm-3.2-1.x86_64.rpm
+sudo dnf install ./superterm-3.3-1.x86_64.rpm   # or: sudo rpm -i superterm-3.3-1.x86_64.rpm
 ```
 
-Generic tarball (`superterm-3.2-gnu-x86_64.tar.gz`, verify with the companion
+Generic tarball (`superterm-3.3-gnu-x86_64.tar.gz`, verify with the companion
 `.sha256`):
 
 ```sh
-sha256sum -c superterm-3.2-gnu-x86_64.tar.gz.sha256
-tar xzf superterm-3.2-gnu-x86_64.tar.gz
-./superterm-3.2/superterm
+sha256sum -c superterm-3.3-gnu-x86_64.tar.gz.sha256
+tar xzf superterm-3.3-gnu-x86_64.tar.gz
+./superterm-3.3/superterm
 ```
+
+### Upgrading an existing source checkout
+
+Run `./configure` again after pulling, or simply `make`: the Makefile now
+regenerates itself when its template changes. Skipping it leaves the build
+without the new backgrounds directory, and the `Desktop background` menu then
+offers only `None`.
 
 ### Upgrading from an earlier release
 

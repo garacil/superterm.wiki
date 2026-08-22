@@ -30,6 +30,43 @@ the [[Screenshots]] page.
 The screenshot shows one workspace divided into four terminal panes. Each pane
 has its own process, terminal state, focus, and resize behavior.
 
+## What's New in 3.3
+
+**A picture on the desktop, behind the windows.** The desktop can show ASCII
+art instead of the plain pattern, in real RGB colour rather than the
+16-colour grid.
+
+![The 7kas phoenix on the desktop](bg-phoenix.png)
+
+Pictures are **plain text files read at run time, not compiled in**: drop one
+into `~/.superterm/backgrounds/` and it shows up in the `Options` menu without
+rebuilding. A file is a palette plus three lines per row -- glyphs, foreground
+indexes and optional background indexes -- and because a cell carries two
+colours through a half block, a picture has twice the vertical resolution of
+the character grid.
+
+Eight ship with it. Five are scenes:
+
+| | |
+| --- | --- |
+| ![London skyline](bg-london.png) | ![Alaska range](bg-alaska.png) |
+| ![Open field](bg-field.png) | ![Sea at sunset](bg-sea.png) |
+
+and three are seamless patterns made for the tiled layout, which repeat across
+the desktop with no visible join:
+
+| | |
+| --- | --- |
+| ![Stone wall](bg-wall.png) | ![Truchet weave](bg-weave.png) |
+
+The layout can be centred, tiled, stretched or fitted, and a picture may name
+the layout it was designed for. With `background=none` the whole thing
+short-circuits and costs exactly what it did before the feature existed.
+
+See the [3.3 release notes](https://github.com/garacil/superterm/releases/tag/v3.3).
+Upgrading an existing checkout: run `./configure` again before `make install`,
+or just `make` -- the Makefile regenerates itself now.
+
 ## What's New in 3.2
 
 **Every pane now renders in full fidelity, not just the maximized one.** 3.1
