@@ -131,6 +131,39 @@ the layout must be reproducible.
 
 ![The session wizard asking for a connection command](wizard.png)
 
+## Clipboard history
+
+The `Clipboard` / `Portapapeles` menu keeps the ten most recent items in
+memory. `Ctrl-Q [` enters copy mode in the focused pane, `Ctrl-Q ]` pastes the
+newest item straight away, and `Ctrl-Q h` opens the history so one can be
+chosen. Host-terminal pastes arrive atomically through bracketed-paste mode.
+
+![The Clipboard menu](clipboard-menu.png)
+
+Each row in the history says where the item came from, so a pane copy and a
+paste from the host terminal can be told apart. A pane's own copy reaches the
+host clipboard with OSC 52, which is what makes it work when the pane is an
+SSH connection; a pane asking to *read* the clipboard is not answered.
+
+![Choosing an item to paste from the clipboard history](clipboard-history.png)
+
+## Focus changes the border, not the terminal
+
+An unfocused pane is no longer darkened into greyscale. Both panes below ran
+the same output and keep the application's exact foreground, background and
+attributes; only the window border, the title and the cursor say which one has
+the focus. Because the interior does not change, moving the focus puts nothing
+into the terminal delta -- which is what a slow link notices.
+
+![Two panes keeping their colours, focused and not](focus-colour.png)
+
+## Minimize or restore every window
+
+`Minimize all windows` and `Restore all windows` act on the whole workspace at
+once. The per-window entries remain in `Panes` / `Paneles`.
+
+![Minimize all and restore all in the Windows menu](windows-menu.png)
+
 ## Refreshing these images
 
 The screenshots are generated deterministically from the real TUI output, so
