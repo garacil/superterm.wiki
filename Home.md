@@ -24,13 +24,54 @@ superterm organize prod grid                     # re-tile every window
 ![Two clients attached to one session, driven from the CLI](multiuser.png)
 
 Two clients attached to the same session; the Python output was injected
-from a third shell with `superterm send`. One capture per 3.0 feature on
+from a third shell with `superterm send`. One capture per feature on
 the [[Screenshots]] page.
 
 ![superterm showing four PTY-backed panes](four-pane.png)
 
 The screenshot shows one workspace divided into four terminal panes. Each pane
 has its own process, terminal state, focus, and resize behavior.
+
+## What's New
+
+The newest release is always at
+[releases/latest](https://github.com/garacil/superterm/releases/latest), with
+x86_64 packages for Arch, Debian/Ubuntu, Fedora/RHEL and a portable tarball.
+
+### 3.4
+
+**Opening a window never touches the ones already open.** It appears centred,
+at the size its class asks for -- classes gain `cols` and `rows` -- on top of
+whatever is there. `F2`/`F3` included. Tiling is on demand: `Windows -> Tile`,
+or prefix + `t`.
+
+**The history is reachable.** Every window carries a scrollbar in its right
+frame column, costing the pane no column; the mouse wheel scrolls three lines
+a notch, and on the alternate screen it sends arrow keys instead, which is
+what makes it work in `less`, `man` and `vim`. `Alt-PgUp`/`PgDn`/`Home`/`End`,
+with `Ctrl-` and `Shift-` aliases, and plain `PgUp`/`PgDn` where nothing else
+wants them. The view stays where you are reading while output keeps arriving.
+
+**The arrow keys work in `top` and `htop`.** Every curses program puts the
+terminal in application cursor keys mode and expects `ESC O A`; superterm was
+sending the other form, so the arrows did nothing.
+
+**superterm inside a superterm pane.** Nesting is refused by identity rather
+than by presence: only the sessions this pane already lives inside are
+rejected, at any depth. A new session, or a different one, is as safe from a
+pane as from any terminal. The mouse reaches the application inside a pane --
+clicks, drags and the wheel, at pane coordinates -- while the frame, title
+bar, menu and status line stay superterm's, so a nested superterm's own
+window manager works. `Ctrl-Q F5` sends a bare `F5` inward, which is how you
+un-maximise the inner one.
+
+Also repaired: superterm could hang at startup before its first line ran, on
+a terminal the runtime does not recognise; the console had no mouse at all;
+a client could lose visible content when another client resized a pane; and
+`Restore all` left the restored windows behind.
+
+See the [release notes](https://github.com/garacil/superterm/releases/latest)
+for the full list.
 
 ## What's New in 3.3
 

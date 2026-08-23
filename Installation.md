@@ -21,38 +21,38 @@ Remote terminal requirements:
 
 ## Prebuilt packages
 
-Prebuilt v3.3 packages are attached to the release page:
-<https://github.com/garacil/superterm/releases/tag/v3.3>. Every package installs
-`/usr/bin/superterm` plus documentation and examples; the only runtime
-dependency is glibc. The current release ships x86_64 GNU/Linux packages; on
-macOS (or GNU/Linux on ARM) build from source with the steps below. An ARM
-build may be added to a future release.
+Every release attaches x86_64 packages; the newest is always at
+<https://github.com/garacil/superterm/releases/latest>. Each installs
+`/usr/bin/superterm` plus documentation and examples, the only runtime
+dependency is glibc, and each file ships with its `.sha256`. On macOS, or on
+GNU/Linux for ARM, build from source with the steps below.
 
-Arch and derivatives (`superterm-3.3-1-x86_64.pkg.tar.zst`):
+Substitute the version you downloaded for `VER` below.
+
+Arch and derivatives:
 
 ```sh
-sudo pacman -U superterm-3.3-1-x86_64.pkg.tar.zst
+sudo pacman -U superterm-VER-1-x86_64.pkg.tar.zst
 ```
 
-Debian/Ubuntu (`superterm_3.3_amd64.deb`):
+Debian/Ubuntu:
 
 ```sh
-sudo apt install ./superterm_3.3_amd64.deb   # or: sudo dpkg -i superterm_3.3_amd64.deb
+sudo apt install ./superterm_VER_amd64.deb   # or: sudo dpkg -i superterm_VER_amd64.deb
 ```
 
-Fedora/RHEL/openSUSE (`superterm-3.3-1.x86_64.rpm`):
+Fedora/RHEL/openSUSE:
 
 ```sh
-sudo dnf install ./superterm-3.3-1.x86_64.rpm   # or: sudo rpm -i superterm-3.3-1.x86_64.rpm
+sudo dnf install ./superterm-VER-1.x86_64.rpm   # or: sudo rpm -i superterm-VER-1.x86_64.rpm
 ```
 
-Generic tarball (`superterm-3.3-gnu-x86_64.tar.gz`, verify with the companion
-`.sha256`):
+Generic tarball, verified against its companion `.sha256`:
 
 ```sh
-sha256sum -c superterm-3.3-gnu-x86_64.tar.gz.sha256
-tar xzf superterm-3.3-gnu-x86_64.tar.gz
-./superterm-3.3/superterm
+sha256sum -c superterm-VER-gnu-x86_64.tar.gz.sha256
+tar xzf superterm-VER-gnu-x86_64.tar.gz
+./superterm-VER/superterm
 ```
 
 ### Upgrading an existing source checkout
@@ -64,8 +64,10 @@ offers only `None`.
 
 ### Upgrading from an earlier release
 
-The session protocol moves to version 3 in 3.2, because the pane snapshot's
-cell size changed. A 3.2 client **refuses to attach to a daemon from an older
+The session protocol moved to version 3 in 3.2, because the pane snapshot's
+cell size changed, and has stayed there since: a 3.4.x client attaches to a
+3.2 or 3.3 daemon and the other way round. A 3.2-or-newer client **refuses to
+attach to a daemon from an older
 release** -- it says so rather than failing silently -- so close any live
 session before installing:
 
