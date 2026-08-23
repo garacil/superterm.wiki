@@ -47,18 +47,18 @@ history:
 ![Scrolling back through a pane's history](scrollback.png)
 
 
-## superterm 3.0 — one capture per feature
+## The control CLI — one capture per feature
 
 **True multi-user sessions.** Two clients attached to the same session:
 everything typed in client A (left) appears live in client B (right),
-including the `print` injected from a third shell with the control CLI:
+including the line injected from a third shell with the control CLI:
 
 ![Two clients attached to one session](multiuser.png)
 
 **Window management from the command line.** This workspace was built
-entirely from another shell — panes opened with `nueva`, renamed with
-`renombrar`, re-tiled with `organizar rejilla`, the Python expression typed
-with `send` — while the attached client watched it happen live:
+entirely from another shell — panes opened with `new`, renamed with `rename`,
+re-tiled with `organize grid`, commands typed with `send` — while the attached
+client watched it happen live:
 
 ![A workspace driven from the CLI](cli-windows.png)
 
@@ -84,10 +84,10 @@ Free Vision UI.
 
 ## Four-pane workspace
 
-A developer workspace split into four independent panes: an SSH session to a
-production host, a live system dashboard, a colored API log, and a Git history
-in a local checkout. Each pane keeps its own process, terminal state, focus and
-resize behavior.
+A workspace split into four independent panes: a process list, disk usage, a
+coloured application log and a git history. Each pane keeps its own process,
+terminal state, focus and resize behaviour, and the colours in the log and in
+the git output reach the terminal exactly as the program wrote them.
 
 ![Four-pane superterm workspace](four-pane.png)
 
