@@ -148,15 +148,39 @@ The Sessions menu gathers detach, attach/manage, save, and the quick wizard:
 
 ![The Sessions menu](session-menu.png)
 
-## Options: Language and Palette
+## Options: language, palette and desktop
 
-The default interface is English. Under `Options`, `Language` / `Idioma`
-switches between English and Spanish, `Color palette` chooses the classic
-color, black-and-white, or monochrome theme, and the autosave/autorestore
-toggles control session persistence. Every choice is saved in the user
-configuration.
+The default interface is English. Everything under `Options` is saved in the
+user configuration as you choose it.
 
-![The Options menu with the color palette submenu](options.png)
+![The Options menu](options.png)
+
+- **Language / Idioma** switches the whole interface between English and
+  Spanish, live.
+- **Color palette** chooses the classic colour theme, black and white, or
+  monochrome. A desktop picture keeps its own colours in all three.
+
+  ![Switching the colour palette](palette.gif)
+
+- **Desktop background** lists every picture found on disk -- the nine that
+  ship, plus anything you dropped in `~/.superterm/backgrounds/`. The desktop
+  follows the choice as you make it.
+
+  ![Choosing a desktop picture](backgrounds.gif)
+
+- **Background layout** is centred, tiled, stretched or fitted. A picture can
+  name the layout it was drawn for, and choosing it adopts that layout.
+- **Desktop colour...** opens a picker over the sixteen text-mode colours:
+  click a swatch or move with the arrows. It is the colour behind the windows,
+  and the one that fills the cells a picture leaves empty.
+
+  ![Choosing the desktop colour](desktop-colour.gif)
+
+- **Solid background** (on by default) makes superterm paint its own black
+  rather than naming the terminal's. Turn it off if your terminal has a
+  transparent background and you want it to show through.
+- **Autosave on exit**, **Autorestore on start**, **Contents while dragging**
+  and **Zoom transition (F5)** are the session and display toggles.
 
 ## Saving and Restoring
 

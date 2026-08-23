@@ -38,6 +38,60 @@ The newest release is always at
 [releases/latest](https://github.com/garacil/superterm/releases/latest), with
 x86_64 packages for Arch, Debian/Ubuntu, Fedora/RHEL and a portable tarball.
 
+### 3.4.2
+
+**The desktop, and the ground everything is drawn on.**
+
+The pictures are drawn for the screen they live on: at 1024x768 with the
+classic 8x16 cell the desktop is 128x46 characters, and that is the size they
+are now. Two are converted from real artwork -- the 7kas phoenix from the
+brand's own vector file, and **Goody**, the Opera Soft loading screen, which
+is new.
+
+![Goody on the desktop, with a window over it](desktop-goody.png)
+
+Every picture is drawn with **one glyph and no others** -- the full block, in
+one colour, and the space where there is nothing. Half blocks, quadrants and
+the shade characters all come apart the moment the terminal font is stretched,
+which is what a maximised window does to them. Stretching samples whole cells,
+so a stretched picture is made of whole blocks too.
+
+Pick one from `Options > Desktop background`, and the desktop follows:
+
+![Choosing a desktop picture](backgrounds.gif)
+
+**The desktop's colour is a choice.** `Options > Desktop colour...` opens a
+picker over the sixteen text-mode colours. Black stays the default, and the
+colour fills the desktop and the empty cells of a picture alike:
+
+![Choosing the desktop colour](desktop-colour.gif)
+
+**A picture keeps its colours in every palette**, monochrome included: what
+shows between the windows is the picture you chose.
+
+![Switching the colour palette](palette.gif)
+
+**Menus and dialogs cast a real shadow.** FreeVision casts one by keeping the
+character underneath and changing its attribute, which used to drop the cell
+to its CP437 fallback: the shadow of a menu over a picture came out as the
+picture's own block characters in dark grey. It is a shadow now, over a
+picture and over a pane's own truecolor output alike.
+
+![A menu over the desktop picture](menu-shadow.png)
+
+**The ground is ours to paint.** A cell whose background is the palette's
+black used to go out as "colour 0", which a themed terminal paints as whatever
+*it* calls black, and a pane cell whose background was the terminal default
+went out with no background at all -- a hole straight through superterm on a
+terminal with a transparent background. Every background is explicit now; only
+black is forced, so a themed terminal keeps its own blue and cyan, and the
+text colour is never touched. `Options > Solid background` turns it off for
+anyone who wants that transparency.
+
+Also repaired: menu labels longer than the 31 characters a FreeVision menu
+item holds were cut in silence, and the generated pictures were losing their
+first column to a missing space after the row marker.
+
 ### 3.4
 
 **Opening a window never touches the ones already open.** It appears centred,
@@ -83,15 +137,15 @@ art instead of the plain pattern, in real RGB colour rather than the
 
 Pictures are **plain text files read at run time, not compiled in**: drop one
 into `~/.superterm/backgrounds/` and it shows up in the `Options` menu without
-rebuilding. A file is a palette plus three lines per row -- glyphs, foreground
-indexes and optional background indexes -- and because a cell carries two
-colours through a half block, a picture has twice the vertical resolution of
-the character grid.
+rebuilding. A file is a palette plus a row of glyphs and a row of colour
+indexes per line of the picture. (Since 3.4.2 the only glyphs used are the
+full block and the space -- see above.)
 
-Eight ship with it. Five are scenes:
+Nine ship with it. Six are pictures:
 
 | | |
 | --- | --- |
+| ![Goody](bg-goody.png) | ![7kas phoenix](bg-phoenix.png) |
 | ![London skyline](bg-london.png) | ![Alaska range](bg-alaska.png) |
 | ![Open field](bg-field.png) | ![Sea at sunset](bg-sea.png) |
 
@@ -101,6 +155,7 @@ the desktop with no visible join:
 | | |
 | --- | --- |
 | ![Stone wall](bg-wall.png) | ![Truchet weave](bg-weave.png) |
+| ![Circuit board](bg-circuit.png) | |
 
 The layout can be centred, tiled, stretched or fitted, and a picture may name
 the layout it was designed for. With `background=none` the whole thing

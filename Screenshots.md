@@ -1,5 +1,52 @@
 # Screenshots
 
+## The desktop -- 3.4.2
+
+**A picture behind the windows.** Nine ship; your own drop into
+`~/.superterm/backgrounds/` and appear in the menu without rebuilding.
+
+![Goody on the desktop](desktop-goody.png)
+
+![Westminster and the Eye](desktop-london.png)
+
+**Choosing one.** `Options > Desktop background` lists every picture found on
+disk, and the desktop follows the choice as you make it:
+
+![Choosing a desktop picture](backgrounds.gif)
+
+![The desktop background menu](backgrounds-menu.png)
+
+**The desktop's colour.** `Options > Desktop colour...`: the sixteen text-mode
+colours as swatches, clickable or reachable with the arrows. Black is the
+default, and the colour fills the desktop and a picture's empty cells alike.
+
+![The desktop colour picker](desktop-colour.png)
+
+![Choosing the desktop colour](desktop-colour.gif)
+
+**The three palettes**, and what a picture looks like in each. A picture keeps
+its own colours in all of them -- monochrome included:
+
+![Switching the colour palette](palette.gif)
+
+![A picture under the monochrome palette](palette-mono.png)
+
+**Shadows.** A menu or a dialog darkens what is behind it, picture included,
+instead of falling back to the character grid:
+
+![A menu over the desktop picture](menu-shadow.png)
+
+**The Options menu**, with everything above in it:
+
+![The Options menu](options.png)
+
+**Scrollback.** Every window carries a scrollbar in its right frame column --
+it costs the pane no column -- and the wheel and `Alt-PgUp`/`PgDn` reach the
+history:
+
+![Scrolling back through a pane's history](scrollback.png)
+
+
 ## superterm 3.0 — one capture per feature
 
 **True multi-user sessions.** Two clients attached to the same session:
@@ -83,13 +130,6 @@ run once connected. Use it for temporary workspaces; use a class or profile when
 the layout must be reproducible.
 
 ![The session wizard asking for a connection command](wizard.png)
-
-## Color palette
-
-The Options menu switches between the classic color palette, black-and-white,
-and monochrome, and toggles autosave and autorestore. The choice is persisted.
-
-![The Options menu with the color palette submenu](options.png)
 
 ## Refreshing these images
 
