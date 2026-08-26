@@ -2,7 +2,7 @@
 
 > **One live terminal workspace. Every SSH-capable screen.**
 
-![SuperTerm connects from any standard SSH client](ssh-anywhere.png)
+![SuperTerm connects from an ordinary interactive SSH client](ssh-anywhere.png)
 
 ## Standard SSH access — 4.2.1
 

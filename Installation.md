@@ -38,9 +38,9 @@ publishing it on a network.
 
 Every release attaches x86_64 packages; the newest is always at
 <https://github.com/garacil/superterm/releases/latest>. Each installs
-`/usr/bin/superterm` plus documentation and examples, the only runtime
-dependency is glibc, and each file ships with its `.sha256`. On macOS, or on
-GNU/Linux for ARM, build from source with the steps below.
+`/usr/bin/superterm` plus documentation and examples. The x86_64 GNU/Linux
+build requires glibc 2.34 or newer, and each file ships with its `.sha256`. On
+macOS, or on GNU/Linux for ARM, build from source with the steps below.
 
 Substitute the version you downloaded for `VER` below.
 

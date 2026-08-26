@@ -2,7 +2,7 @@
 
 > **One live terminal workspace. Every SSH-capable screen.**
 
-![SuperTerm connects from any standard SSH client](ssh-anywhere.png)
+![SuperTerm connects from an ordinary interactive SSH client](ssh-anywhere.png)
 
 SuperTerm 4.2.1 can publish its interactive UI through a dedicated instance
 of the operating system's OpenSSH server. The viewing device needs only a

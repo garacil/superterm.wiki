@@ -4,7 +4,7 @@
 
 > **One live terminal workspace. Every SSH-capable screen.**
 
-![SuperTerm connects from any standard SSH client](ssh-anywhere.png)
+![SuperTerm connects from an ordinary interactive SSH client](ssh-anywhere.png)
 
 `superterm` is a persistent, shared, multi-client terminal workspace for
 GNU/Linux and macOS, written in Free Pascal. It puts up to 16 real PTY-backed
