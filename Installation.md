@@ -36,11 +36,12 @@ publishing it on a network.
 
 ## Prebuilt packages
 
-Every release attaches x86_64 packages; the newest is always at
-<https://github.com/garacil/superterm/releases/latest>. Each installs
-`/usr/bin/superterm` plus documentation and examples. The x86_64 GNU/Linux
-build requires glibc 2.34 or newer, and each file ships with its `.sha256`. On
-macOS, or on GNU/Linux for ARM, build from source with the steps below.
+Every release attaches x86_64 GNU/Linux packages; the newest is always at
+<https://github.com/garacil/superterm/releases/latest>. The `.deb`, `.rpm` and
+Arch packages install `/usr/bin/superterm` plus documentation and examples;
+the generic tarball runs in place. These builds require glibc 2.34 or newer,
+and each file ships with its `.sha256`. macOS arm64 and universal archives are
+published separately. GNU/Linux ARM currently builds from source.
 
 Substitute the version you downloaded for `VER` below.
 

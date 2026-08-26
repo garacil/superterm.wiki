@@ -66,8 +66,9 @@ The dedicated service is separate from the host's normal SSH service:
 
 `superterm ssh-server setup` never edits `/etc/ssh/sshd_config`, replaces the
 normal host keys, stops or restarts the normal SSH service, or silently takes
-port 22. The two listeners use the same installed OpenSSH implementation and
-can run at the same time, with independent endpoints and identities.
+port 22. The dedicated listener uses the trusted system OpenSSH binary found
+under `/usr/bin` or `/usr/sbin` and can coexist with the ordinary SSH service
+when their independently configured endpoints do not conflict.
 
 The dedicated entry intentionally accepts only an interactive SuperTerm
 session with a PTY. It rejects remote commands, SCP/SFTP, subsystems, TCP or
