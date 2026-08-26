@@ -40,7 +40,11 @@ detach/attach, the configurable prefix key, editable window titles, the wizard,
 language switching, and window controls. The legacy `[template.*]` and SQLite
 template paths are still covered by `template_test.py` and `sqlite_test.py`.
 
-The Makefile `TESTS` list is:
+The authoritative suite list is `TESTS` in `Makefile.in` (88 independent
+scripts in 4.2.1). It includes renderer-transition, shared-geometry,
+multi-client stress, daemon identity, protocol bounds, and real isolated
+OpenSSH transport coverage in addition to the areas above. Run one focused
+script directly when developing, for example:
 
 ```sh
 python3 test/drive_test.py
@@ -61,10 +65,8 @@ python3 test/profile_test.py         # profiles
 python3 test/multisession_test.py    # named detachable sessions
 python3 test/prefix_test.py          # configurable prefix key
 python3 test/title_test.py           # editable window titles
+python3 test/ssh_transport_test.py   # real dedicated OpenSSH transport
 ```
-
-The `test/` directory also contains `detach_test.py` for the detach/attach
-lifecycle.
 
 ## Change Guidelines
 
@@ -77,7 +79,8 @@ lifecycle.
 ## Platform Boundary
 
 The supported native platforms are GNU/Linux and macOS (both POSIX), built from
-the same source tree. The only platform-conditional unit is `src/st_pty.pas`,
-which selects its PTY/process backend with `{$IFDEF DARWIN}`; every other unit is
-shared, so a change merged on one OS applies to both. A native Windows port would
-need a ConPTY backend and Windows-specific process, resize, signal, and path code.
+the same source tree. UI, VT engine, layout, session protocol, and reactor are
+shared. Small platform adapters are isolated to PTY/process and CPU discovery,
+secure POSIX types/constants, debug thread identity, and the optional SSH
+service manager. A native Windows port would need a ConPTY backend and
+Windows-specific process, resize, signal, and path code.

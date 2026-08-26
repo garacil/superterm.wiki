@@ -1,25 +1,35 @@
-# superterm
+# superterm 4.2.1
 
 **Project site: [www.superterm.org](https://www.superterm.org)**
 
-`superterm` is a GNU/Linux and macOS terminal multiplexer written in Free Pascal.
-It provides a Turbo Vision-style window and pane interface while every visible
-pane remains a real PTY-backed terminal.
+> **One live terminal workspace. Every SSH-capable screen.**
 
-Since **3.0**, every session is a client/server pair from the moment it
-starts: the terminal you see is just the first attached client. The entire
-workspace -- typing into panes, capturing any amount of scrollback, opening,
-closing, focusing, renaming, resizing and re-tiling windows -- can be driven
-from any other shell, script or automation tool, with every command and flag
-accepted **in English and in Spanish**. Several clients can stay attached to
-one session at the same time, each seeing everything live. See [[CLI]].
+![SuperTerm connects from any standard SSH client](ssh-anywhere.png)
+
+`superterm` is a persistent, shared, multi-client terminal workspace for
+GNU/Linux and macOS, written in Free Pascal. It puts up to 16 real PTY-backed
+terminals inside a Turbo Vision-style desktop, then keeps that desktop alive
+in a session daemon so you can detach, reconnect, move to another screen, or
+work in it together.
+
+**If a device has an SSH client, it already has a SuperTerm client.** Release
+4.2.1 can publish the workspace through a separate instance of the host's
+OpenSSH server. Nothing SuperTerm-specific is installed on the viewing device:
 
 ```sh
-superterm send prod:2 tail -f /var/log/syslog    # type into any pane
-superterm capture prod:2 --history | grep ERROR  # dump the whole scrollback
-superterm nueva prod --comando htop -t Monitor   # the same CLI, en espanol
-superterm organize prod grid                     # re-tile every window
+ssh -p 8022 user@server
 ```
+
+OpenSSH supplies encrypted TCP, Unix-account authentication and the outer PTY;
+the authenticated viewer then attaches to the same private session engine as
+a local client. Detach, closing the terminal or a network loss removes the
+viewer, not the live panes. See [[SSH]] for setup, authentication and the exact
+security boundary.
+
+The whole workspace can also be driven from another shell, script or
+automation tool with the bilingual [[CLI]]: type into panes, capture
+scrollback, open or close windows and organize the shared desktop while users
+remain attached.
 
 ![Two clients attached to one session, driven from the CLI](multiuser.png)
 
@@ -30,7 +40,8 @@ the [[Screenshots]] page.
 ![superterm showing four PTY-backed panes](four-pane.png)
 
 The screenshot shows one workspace divided into four terminal panes. Each pane
-has its own process, terminal state, focus, and resize behavior.
+has its own process, terminal state, size and scrollback; the session has one
+focus shared by every attached viewer.
 
 ## What's New
 
@@ -38,23 +49,51 @@ The newest release is always at
 [releases/latest](https://github.com/garacil/superterm/releases/latest), with
 x86_64 packages for Arch, Debian/Ubuntu, Fedora/RHEL and a portable tarball.
 
-### 3.4.2
+### 4.2.1
+
+**Standard SSH clients can open SuperTerm over encrypted TCP.** A normal
+interactive client uses the normal command shown above. The dedicated listener
+has its own service, addresses, PID, host identity and configuration under
+`/etc/superterm/sshd`; it neither modifies nor restarts the ordinary host SSH
+service, so both can run together.
+
+The entry is intentionally a forced interactive SuperTerm UI. Remote commands,
+SCP/SFTP, forwarding, X11, agent forwarding and sessions without a PTY remain
+the job of the ordinary SSH service. The generated default listens only on
+loopback; publishing it on a network requires an explicit address. The full
+procedure is on [[SSH]].
+
+![The 4.2.1 contextual help index includes standard SSH access](cli-help.png)
+
+The built-in help is now a navigable bilingual reference, including dedicated
+topics for a standard SSH client and for administering the separate OpenSSH
+service. Sessions and profiles can be created safely at runtime, reconnecting
+SSH users return to their last live session by default, and client/process
+backpressure and lifecycle handling have been hardened.
+
+Fullscreen moved to the prefix chord (`Ctrl-Q f` by default), leaving physical
+`F5` available to the focused terminal application. The legacy `goody.art`
+slot now contains original GPLv3 alien-hacker artwork while preserving the
+existing configuration identifier.
+
+### Desktop artwork
 
 **The desktop, and the ground everything is drawn on.**
 
 The pictures are drawn for the screen they live on: at 1024x768 with the
 classic 8x16 cell the desktop is 128x46 characters, and that is the size they
-are now. Two are converted from real artwork -- the 7kas phoenix from the
-brand's own vector file, and **Goody**, the Opera Soft loading screen, which
-is new.
+are now. Two come from checked-in source artwork: the 7kas phoenix from the
+brand's own vector file, and SuperTerm's original GPLv3 alien hacker in the
+legacy `goody.art` compatibility slot.
 
-![Goody on the desktop, with a window over it](desktop-goody.png)
+![Alien hacker on the desktop, with a window over it](desktop-goody.png)
 
-Every picture is drawn with **one glyph and no others** -- the full block, in
-one colour, and the space where there is nothing. Half blocks, quadrants and
-the shade characters all come apart the moment the terminal font is stretched,
-which is what a maximised window does to them. Stretching samples whole cells,
-so a stretched picture is made of whole blocks too.
+Every generated scene uses the full-cell token and the space where there is
+nothing. The renderer sends a filled cell as a space with an exact RGB
+background, so the terminal paints the complete rectangle instead of relying
+on a font's idea of `█` or `▓`. That removes horizontal and vertical seams
+even when the font is stretched. The three hand-built tile patterns retain
+their deliberate half-block detail.
 
 Pick one from `Options > Desktop background`, and the desktop follows:
 
@@ -116,8 +155,8 @@ rejected, at any depth. A new session, or a different one, is as safe from a
 pane as from any terminal. The mouse reaches the application inside a pane --
 clicks, drags and the wheel, at pane coordinates -- while the frame, title
 bar, menu and status line stay superterm's, so a nested superterm's own
-window manager works. `Ctrl-Q F5` sends a bare `F5` inward, which is how you
-un-maximise the inner one.
+window manager works. `Ctrl-Q Ctrl-Q f` toggles fullscreen in the inner one;
+physical `F5` remains normal pane input.
 
 Also repaired: superterm could hang at startup before its first line ran, on
 a terminal the runtime does not recognise; the console had no mouse at all;
@@ -127,7 +166,7 @@ a client could lose visible content when another client resized a pane; and
 See the [release notes](https://github.com/garacil/superterm/releases/latest)
 for the full list.
 
-## What's New in 3.3
+## Desktop backgrounds
 
 **A picture on the desktop, behind the windows.** The desktop can show ASCII
 art instead of the plain pattern, in real RGB colour rather than the
@@ -138,14 +177,15 @@ art instead of the plain pattern, in real RGB colour rather than the
 Pictures are **plain text files read at run time, not compiled in**: drop one
 into `~/.superterm/backgrounds/` and it shows up in the `Options` menu without
 rebuilding. A file is a palette plus a row of glyphs and a row of colour
-indexes per line of the picture. (Since 3.4.2 the only glyphs used are the
-full block and the space -- see above.)
+indexes per line of the picture. Generated scenes use filled RGB cells and
+spaces; custom files and the three bundled patterns may also use the documented
+half-block and shade tokens.
 
 Nine ship with it. Six are pictures:
 
 | | |
 | --- | --- |
-| ![Goody](bg-goody.png) | ![7kas phoenix](bg-phoenix.png) |
+| ![Alien hacker](bg-goody.png) | ![7kas phoenix](bg-phoenix.png) |
 | ![London skyline](bg-london.png) | ![Alaska range](bg-alaska.png) |
 | ![Open field](bg-field.png) | ![Sea at sunset](bg-sea.png) |
 
@@ -161,9 +201,8 @@ The layout can be centred, tiled, stretched or fitted, and a picture may name
 the layout it was designed for. With `background=none` the whole thing
 short-circuits and costs exactly what it did before the feature existed.
 
-See the [3.3 release notes](https://github.com/garacil/superterm/releases/tag/v3.3).
 Upgrading an existing checkout: run `./configure` again before `make install`,
-or just `make` -- the Makefile regenerates itself now.
+or just `make` -- the Makefile regenerates itself when its template changes.
 
 ## What's New in 3.2
 
@@ -187,20 +226,20 @@ Two new per-profile display options in the `Options` menu:
   visible, so each step sends just the strip the outline vacates plus the one
   it takes.
 - **Zoom transition** (default off). A short expanding and contracting outline
-  when `F5` maximizes or restores a pane.
+  when `Ctrl-Q f` enters or leaves fullscreen.
 
 Below, four windows share the desktop -- a log tailer, a `watch` on disk usage,
-`top` in the centre, and a fourth minimized to a title bar at the bottom. `F5`
-maximizes the focused pane and hands it the whole terminal, so `top` reflows
-into the full screen; `F5` again brings the desktop back with every window
+`top` in the centre, and a fourth minimized to a title bar at the bottom.
+`Ctrl-Q f` gives the focused pane the whole terminal, so `top` reflows into
+the full screen; the same chord brings the desktop back with every window
 where it was. The expanding outline is the optional transition.
 
-![A superterm workspace, then F5 maximizing the centre pane](zoom-transition.gif)
+![A SuperTerm workspace entering fullscreen](zoom-transition.gif)
 
-See the [3.2 release notes](https://github.com/garacil/superterm/releases/tag/v3.2)
-for every change. Upgrading: the session protocol moves to version 3, so a 3.2
-client refuses to attach to a daemon from an older release -- close any live
-session before installing.
+See the [4.2.1 changelog](https://github.com/garacil/superterm/blob/main/CHANGELOG.md#421---2026-08)
+for every change. The current session protocol is exact and versioned; a client
+and incompatible live daemon refuse each other explicitly. Close live sessions
+before replacing the binary because detach deliberately keeps them running.
 
 ## What It Provides
 
@@ -222,15 +261,21 @@ session before installing.
   (`new/nueva`, `close/cerrar`, `focus/foco`, `rename/renombrar`,
   `resize/tamano`, `minimize/minimizar`, `restore/restaurar`,
   `zoom/ampliar`, `organize/organizar`). See [[CLI]].
-- True multi-user sessions (3.0): up to 8 clients attached at once with
-  output broadcast, live window events, smallest-size negotiation and
-  flow control so a slow client never stalls the session.
-- Named detachable sessions: each detach creates a background session under
-  `~/.superterm/sessions/`, kept alive by a per-user session server. Reattach
-  with `superterm --attach`, the `Ctrl-Q s` picker, or the startup picker;
+- True multi-user sessions: up to 8 clients share one daemon-owned canonical
+  desktop, including pane geometry and focus. A differently sized terminal
+  clips or pads that desktop until an explicit resize changes the shared
+  geometry; bounded flow control prevents a stalled client blocking the rest.
+- Encrypted TCP access (4.2.1) through a dedicated instance of the system's
+  OpenSSH server. A standard interactive `ssh` client reaches the same live
+  session engine without installing SuperTerm on the viewing device. See
+  [[SSH]].
+- Named detachable sessions live under `~/.superterm/sessions/` from launch.
+  Detach leaves the existing daemon and PTYs running; reattach with
+  `superterm --attach`, the `Ctrl-Q s` picker, or the startup picker.
   `superterm --list-sessions` prints them.
 - A configurable tmux-style prefix key (`[keymap] prefix`, default `Ctrl-Q`) so
-  a remote tmux keeps `Ctrl-B` untouched.
+  a remote tmux keeps `Ctrl-B` untouched; prefix + `f` enters or leaves
+  fullscreen while physical `F5` remains available to the pane.
 - A custom keyboard driver: a lone `Esc` reaches the pane (timeout-based, not
   held as an Alt prefix), with CSI/SS3 decoding and X10/SGR mouse support.
 - Editable, persistent window titles, saved in sessions and profiles.
@@ -245,6 +290,8 @@ session before installing.
 
 - [[Installation]]: prebuilt packages, dependencies, configure, build, and tests.
 - [[Usage]]: learn the controls, wizard, profiles, and session lifecycle.
+- [[SSH]]: connect from a standard SSH client and configure the isolated
+  OpenSSH entry safely.
 - [[Screenshots]]: view the English workspace, menu, and wizard captures.
 - [[Configuration]]: define window classes, profiles, and detachable sessions.
 - [[Architecture]]: understand the PTY, screen, layout, and FreeVision layers.
@@ -255,12 +302,12 @@ session before installing.
 
 The supported native platforms are GNU/Linux and macOS (Apple Silicon and
 Intel), both POSIX systems built from the same source tree. The program uses
-POSIX PTYs, `fork`/`exec`, `select`, and the bundled FreeVision text UI. The
-only platform-conditional unit is the PTY/process layer (`src/st_pty.pas`,
-selected with `{$IFDEF DARWIN}`): GNU/Linux reads process titles from `/proc`,
-while macOS uses `libproc`/`sysctl`. Windows would require a ConPTY backend and
-Windows-specific process and resize code; WSL is the practical way to run the
-GNU/Linux build on Windows.
+POSIX PTYs, `fork`/`exec`, `poll`, and the bundled FreeVision text UI. The
+PTY/process layer (`src/st_pty.pas`, selected with `{$IFDEF DARWIN}`) uses
+`/proc` on GNU/Linux and `libproc`/`sysctl` on macOS. The optional dedicated
+SSH service uses systemd on GNU/Linux and launchd on macOS. Windows would
+require a ConPTY backend plus Windows-specific process, resize and service
+code; WSL is the practical way to run the GNU/Linux build on Windows.
 
 Detached sessions are owned by a per-user session server, so leaving the
 FreeVision client does not close local shells or remote SSH connections.

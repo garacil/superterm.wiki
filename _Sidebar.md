@@ -5,6 +5,7 @@
 - [[Home]]
 - [[Installation]]
 - [[Usage]]
+- [[SSH access|SSH]]
 - [[CLI]]
 - [[Configuration]]
 - [[Screenshots]]

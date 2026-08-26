@@ -101,10 +101,12 @@ superterm list prod
 
 Up to 8 clients can attach to one session (`superterm attach` from several
 terminals). Output is broadcast to everyone; window changes propagate as
-live events; each pane runs at the smallest size requested among the
-attached clients (tmux-style). A stalled client pauses output briefly and
-is disconnected after a grace period so it can never block the session.
-Legacy (pre-3.0) clients still attach exclusively, exactly as before.
+live events. Every viewer sees one canonical desktop and one real PTY geometry;
+attaching never renegotiates it, while an explicit host resize changes it for
+everyone. A smaller viewer clips or pads the shared outer edge, and
+maximize/fullscreen uses the smallest safe connected viewport. A stalled
+client pauses output briefly and is disconnected after a grace period so it
+can never block the session.
 
 ---
 
@@ -197,9 +199,10 @@ superterm listar prod
 
 Hasta 8 clientes pueden conectarse a una misma sesión (`superterm
 conectar` desde varios terminales). La salida se difunde a todos; los
-cambios de ventanas se propagan como eventos en vivo; cada panel corre al
-menor tamaño pedido entre los clientes conectados (estilo tmux). Un
-cliente atascado pausa la salida brevemente y se desconecta pasado un
-periodo de gracia, de modo que nunca bloquea la sesión. Los clientes
-antiguos (anteriores a 3.0) siguen conectando en exclusiva, igual que
-siempre.
+cambios de ventanas se propagan como eventos en vivo. Todos ven un único
+escritorio canónico y una única geometría PTY real: conectarse nunca la
+renegocia, mientras que un cambio explícito del tamaño anfitrión la modifica
+para todos. Un visor pequeño recorta o rellena el borde compartido, y
+maximizar/pantalla completa usa el menor viewport conectado que sea seguro. Un
+cliente atascado pausa la salida brevemente y se desconecta pasado un periodo
+de gracia, de modo que nunca bloquea la sesión.

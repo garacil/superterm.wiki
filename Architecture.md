@@ -2,26 +2,24 @@
 
 ## Runtime Model
 
-A FreeVision client renders the workspace, while live PTYs can be owned either
-by the client process or, once detached, by a per-user session server:
+A FreeVision client renders the workspace, while the default `server=always`
+mode gives the live runtime to a per-user session daemon from launch:
 
 ```text
-FreeVision application (client)
-  windows
-    panes
-      PTY process
-      virtual screen
-
-session server (per detached session)
-  panes -> PTY + terminal parser + scrollback
-  clients -> attached session
+FreeVision client(s)
+  windows + input
+        | versioned AF_UNIX protocol
+session daemon
+  panes -> PTY process + terminal parser + scrollback
+  clients -> bounded non-blocking output queues
 ```
 
-Every visible pane has a process-backed PTY and a `TScreen` instance. The UI
-polls PTYs, feeds output into the terminal parser, renders virtual screens, and
-sends keyboard or mouse input back to the focused PTY. A detach hands the PTY
-masters, process groups, parsers, and scrollback to a background server, so
-leaving the client does not close local shells or remote SSH connections.
+Every pane has a process-backed PTY and a `TScreen` instance in the daemon. It
+polls PTYs, feeds output into the terminal parser, and broadcasts state; each UI
+renders that shared state and sends keyboard or mouse input back to the focused
+PTY. Detach therefore only disconnects one viewer and never closes the shells
+or remote SSH connections. The optional `server=detach` compatibility mode
+starts locally and performs this ownership hand-off on its first detach.
 
 ## Main Units
 
@@ -34,13 +32,15 @@ leaving the client does not close local shells or remote SSH connections.
 | `src/st_pty.pas` | POSIX PTYs, fork/exec, I/O, resize, and process cleanup |
 | `src/st_screen.pas` | VT100/ANSI parser and virtual screen for each pane |
 | `src/st_server.pas` | Detached session daemon, protocol, and enumeration |
+| `src/st_ssh_entry.pas` | Restricted OpenSSH `ForceCommand` entry into a user session |
+| `src/st_ssh_server.pas` | Dedicated `sshd` configuration, validation, service, and key administration |
 | `src/st_session.pas` | Session serialization and restore |
 | `src/st_wclass.pas` | Window classes (`[class.*]`, legacy `[t-*]` reader) |
 | `src/st_profiles.pas` | Profiles (`[profile.*]`, legacy template flattening) |
 | `src/st_config.pas` | User settings, prefix key, palette, and paths |
 | `src/st_templates.pas` | Legacy INI and SQLite template loading |
 | `src/st_kbd.pas` | Custom keyboard driver (ESC timeout, CSI/SS3, mouse) |
-| `src/st_video.pas` | Wide video output, CP437 glyph mapping, cursor restore |
+| `src/st_video.pas` | Wide terminal output, Unicode/truecolor cells, cursor restore |
 | `src/st_keys.pas` | FreeVision key codes to terminal escape sequences |
 | `src/st_debug.pas` | Optional runtime logging |
 
@@ -48,9 +48,9 @@ leaving the client does not close local shells or remote SSH connections.
 
 superterm builds and runs natively on GNU/Linux and macOS (Apple Silicon and
 Intel) from the same source tree. Both are POSIX systems, so the UI, VT engine,
-layout, configuration, and detach/attach server are shared without change. The
-only platform-conditional unit is the PTY/process layer (`src/st_pty.pas`),
-selected at compile time with `{$IFDEF DARWIN}`:
+layout, session protocol, and detach/attach server are shared. Small platform
+adapters are isolated to PTY/process discovery, secure configuration-file
+handling, debug thread identity, and dedicated-`sshd` service management:
 
 - **GNU/Linux** allocates the PTY with `posix_openpt`/`grantpt`/`unlockpt`/`ptsname`
   and reads process titles and cwd from `/proc`.
@@ -70,13 +70,15 @@ ignored by Git.
 ## Process Flow
 
 1. A window class or profile pane selects a local command or an SSH connection.
-2. `st_pty.pas` creates a PTY, starts the child process, and applies its
-   terminal size.
-3. Output is read from the PTY and parsed into the pane's virtual screen;
-   256-color/truecolor sequences are approximated to ANSI-16 and modern-CLI
-   glyphs are mapped to CP437.
-4. FreeVision renders the screen; `st_kbd.pas` decodes keyboard and mouse input
-   and routes it to the focused PTY.
+2. The session owner (`server=always` daemon by default) uses `st_pty.pas` to
+   create a PTY, start the child process, and apply its terminal size.
+3. The owner reads PTY output and parses it into the pane's virtual screen. The
+   rich renderer preserves UTF-8 text, wide and combining characters, the
+   256-color palette, and per-cell truecolor content inside panes; FreeVision
+   chrome continues to use the selected application palette.
+4. FreeVision clients render the shared screen; `st_kbd.pas` decodes keyboard
+   and mouse input, and the daemon serializes commands and routes text to the
+   focused PTY.
 5. Resize events update the layout, virtual screen, and child PTY dimensions.
 6. The session, profile, and class layers persist the selected layout, titles,
    and definitions.
@@ -100,19 +102,39 @@ VT parsers and the scrollback; clients own only windows and input.
   an interactive slot, so the CLI works while clients are attached.
 - Up to 8 clients share one session. Output and pane exits are broadcast;
   layout, title, focus, new-pane and kill-pane changes are re-broadcast
-  as server events; each pane is sized to the smallest client request.
+  as server events. There is one daemon-authoritative desktop and one real PTY
+  geometry for everyone: attaching never changes it, and a smaller viewer
+  clips the shared outer edge. A deliberate host resize changes the canonical
+  desktop; maximize/fullscreen commits use the smallest safe connected host.
 - Writes to clients are buffered and never block the server: output is
   paused by flow control while a client catches up, and a client that
   makes no progress for a grace period is dropped.
-- The wire protocol is append-only with tolerant tails: a pre-3.0 client
-  attaches exclusively and is never sent frames it cannot parse, and a
-  pre-3.0 server simply ignores the new frames.
+- Modern attaches carry an exact protocol version and bounded frame lengths;
+  mismatched, malformed, or oversized peers are rejected without blocking the
+  daemon. A payload-less v1 client remains supported in exclusive mode because
+  it has no multi-client event vocabulary.
+
+## Standard SSH Entry (4.2.1)
+
+The optional TCP path does not expose the binary session protocol. A dedicated
+instance of the operating system's OpenSSH server owns the network listener,
+encryption, authentication and outer PTY. Its restricted `ForceCommand` starts
+`superterm --ssh-entry` as the authenticated Unix account, which resolves that
+account's target session and attaches through the same private `0600` Unix
+socket as a local client.
+
+Persistent SSH state is isolated under `/etc/superterm/sshd`; the ordinary
+host SSH configuration and service remain untouched and may run alongside it.
+Closing the SSH channel drops only that client, while the session daemon and
+its PTYs remain alive. See [[SSH]] for the data flow, service boundary and
+supported authentication paths.
 
 ## Session Boundary
 
-Activating a profile recreates the target runtime, terminating the client's own
-children. Detaching (`Ctrl-Q d`) instead hands the panes to the session server,
-which keeps their processes alive; attaching a session (`--attach`, the startup
-picker, or `Ctrl-Q s`) reconnects a client to that server. Window geometry
-(moved, zoomed, minimized) round-trips exactly through both exit/restore and
-detach/attach.
+Activating a profile explicitly replaces the current session runtime. Detaching
+(`Ctrl-Q d`) merely commits the current shared state and disconnects that
+viewer; the daemon and its children stay alive. Attaching (`--attach`, the
+startup picker, or `Ctrl-Q s`) reconnects to exactly that live desktop. In the
+optional `server=detach` compatibility mode, only the first detach promotes the
+local PTYs into a daemon. Window geometry (moved, zoomed, minimized) remains
+canonical across every detach/attach.

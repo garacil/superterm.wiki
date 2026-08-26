@@ -5,19 +5,34 @@
 Build requirements:
 
 - Free Pascal Compiler 3.2.2 or a compatible Free Pascal 3.x release.
-- Free Pascal FV, FCL, and DB units.
+- Free Pascal FV, FCL, DB, and POSIX thread units (`fp-units-misc` supplies
+  `PThreads` on Debian/Ubuntu).
 - GNU make.
 - A POSIX host: GNU/Linux (with `/proc`) or macOS (Apple Silicon or Intel).
 
 Test requirements:
 
 - Python 3.
-- Python package `pyte`.
+- Python packages `pyte` and Pillow (`PIL`).
+- `rsvg-convert` (`librsvg2-bin` on Debian/Ubuntu, `librsvg` with Homebrew)
+  for reproducible artwork checks.
 
 Remote terminal requirements:
 
 - `openssh-client` for SSH connections.
 - `sshpass` only when password authentication is explicitly configured.
+
+Optional incoming access from a standard SSH client (4.2.1):
+
+- The operating system's OpenSSH server: `openssh-server` on Debian/Ubuntu;
+  macOS already includes `/usr/sbin/sshd`.
+- A system-wide SuperTerm binary in a protected, root-owned path. The dedicated
+  service deliberately rejects a binary or ancestor directory writable by
+  another user.
+
+This is a separate OpenSSH instance under `/etc/superterm/sshd`; it does not
+replace or reconfigure the host's ordinary SSH service. See [[SSH]] before
+publishing it on a network.
 
 ## Prebuilt packages
 
@@ -64,16 +79,14 @@ offers only `None`.
 
 ### Upgrading from an earlier release
 
-The session protocol moved to version 3 in 3.2, because the pane snapshot's
-cell size changed, and has stayed there since: a 3.4.x client attaches to a
-3.2 or 3.3 daemon and the other way round. A 3.2-or-newer client **refuses to
-attach to a daemon from an older
-release** -- it says so rather than failing silently -- so close any live
-session before installing:
+The session protocol is exact and versioned (version 15 in 4.2.1). A client and
+daemon from incompatible builds refuse each other explicitly instead of
+misreading a changed cell or event format. Close every live session before
+replacing the binary; detach deliberately keeps it alive:
 
 ```sh
 superterm list          # see what is running
-superterm kill NAME     # or detach and let it exit
+superterm kill NAME     # close it; detach is not an upgrade shutdown
 ```
 
 ## Configure and Build
@@ -165,6 +178,20 @@ System installation normally requires root:
 make release
 sudo make install
 ```
+
+To prepare the optional dedicated SSH entry after a system-wide install:
+
+```sh
+sudo superterm ssh-server setup
+sudoedit /etc/superterm/sshd/server.ini
+sudo superterm ssh-server check
+sudo superterm ssh-server restart
+sudo superterm ssh-server status
+```
+
+The generated default listens only on loopback. Choose an explicit server
+address and authentication policy before exposing it to another machine; the
+complete procedure and rollback-safe administration are documented in [[SSH]].
 
 For a user-local installation:
 

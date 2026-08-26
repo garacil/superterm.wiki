@@ -3,7 +3,8 @@
 ## `fpc` or FreeVision Units Are Missing
 
 Install Free Pascal 3.2.2 or a compatible Free Pascal 3.x release, including
-the FV, FCL, and DB units. Run:
+the FV, FCL, DB and POSIX thread units. On Debian/Ubuntu, `PThreads` is in
+`fp-units-misc`. Run:
 
 ```sh
 ./configure
@@ -58,6 +59,38 @@ If the remote command should remain attached to a persistent console, use a
 postconnect=tmux new -A -s main
 ```
 
+## A Standard SSH Client Cannot Enter SuperTerm
+
+This is the optional **incoming** 4.2.1 service, distinct from an outbound SSH
+pane and from the host's ordinary SSH listener. Start with read-only checks:
+
+```sh
+sudo superterm ssh-server check
+sudo superterm ssh-server status
+ssh -vv -p 8022 user@server
+```
+
+- `Connection refused` usually means the dedicated service is stopped or the
+  requested address is not one of the explicit `listen` endpoints in
+  `/etc/superterm/sshd/server.ini`. A new setup listens only on loopback.
+- A timeout before authentication usually points to the selected interface,
+  route or firewall rather than the SuperTerm session daemon.
+- For `Permission denied (publickey)`, inspect the identities offered by
+  `ssh -vv`, the relevant `~/.ssh/authorized_keys`, or
+  `sudo superterm ssh-server list-keys user`. Never copy a private key to the
+  server to diagnose this.
+- `interactive SSH PTY is required` means the call did not allocate a PTY.
+  Connect interactively or use `-t`/`-tt`; do not use `ssh -T`.
+- Rejection of a remote command, SCP/SFTP or forwarding is intentional. The
+  dedicated listener provides only the interactive SuperTerm UI; use the
+  ordinary SSH service for other SSH facilities.
+- If SSH disconnects while panes remain alive, that is the expected detach
+  behavior. Reconnect to the same live session.
+
+Do not delete a changed `known_hosts` entry blindly. Compare it first with the
+dedicated host-key fingerprint on the server. See [[SSH]] for setup,
+authentication, service isolation and the full diagnostic checklist.
+
 ## A Window Class Does Not Open
 
 Check that:
@@ -107,11 +140,12 @@ less) behave normally.
 
 ## A Remote TUI Shows Odd Glyphs
 
-256-color and truecolor sequences are approximated to the 16-color palette, and
-modern-CLI glyphs (bullets, spinners, tree branches) are rendered through CP437.
-Slight substitutions there are expected approximation, not corruption. If dialog
-or text contrast is poor, switch the palette in `Options -> Color palette`
-(color, black-and-white, monochrome).
+The rich pane renderer preserves UTF-8 text, wide and combining characters,
+256-color sequences, and truecolor cells. If pane glyphs are wrong, first check
+that the remote locale is UTF-8, the local font contains those glyphs, and
+`TERM` describes the client terminal. FreeVision menus and frames still use the
+application palette; if their contrast is poor, switch `Options -> Color
+palette` (color, black-and-white, monochrome).
 
 ## Terminal Rendering Looks Wrong
 

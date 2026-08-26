@@ -1,11 +1,46 @@
-# Screenshots
+# SuperTerm 4.2.1 — screenshots and artwork
 
-## The desktop -- 3.4.2
+> **One live terminal workspace. Every SSH-capable screen.**
+
+![SuperTerm connects from any standard SSH client](ssh-anywhere.png)
+
+## Standard SSH access — 4.2.1
+
+Any device with a normal interactive SSH client can open the SuperTerm UI. No
+SuperTerm package, plugin or custom network client is installed on that viewing
+device:
+
+```sh
+ssh -p 8022 user@server
+```
+
+The dedicated OpenSSH instance supplies encryption, Unix-account
+authentication and the outer PTY, then attaches the viewer to the same live
+session engine used locally. Its configuration and host identity are isolated
+under `/etc/superterm/sshd`; it coexists with the host's ordinary SSH service.
+See [[SSH]] for the exact setup and security boundary.
+
+The contextual Spanish help in 4.2.1 exposes both sides directly: `ssh` for a
+standard client and `servidor-ssh` for administration. Its quick examples
+include the portable client command:
+
+![The 4.2.1 help index with standard SSH access](cli-help.png)
+
+## One live desktop, several viewers
+
+Two clients attached to the same session: everything typed in client A (left)
+appears live in client B (right), including the line injected from a third
+shell with the control CLI. A local client and a standard SSH client share this
+same session model; OpenSSH provides the encrypted transport for the latter.
+
+![Two clients attached to one session](multiuser.png)
+
+## The desktop — 4.2.1 capture set
 
 **A picture behind the windows.** Nine ship; your own drop into
 `~/.superterm/backgrounds/` and appear in the menu without rebuilding.
 
-![Goody on the desktop](desktop-goody.png)
+![Alien hacker on the desktop](desktop-goody.png)
 
 ![Westminster and the Eye](desktop-london.png)
 
@@ -49,12 +84,6 @@ history:
 
 ## The control CLI — one capture per feature
 
-**True multi-user sessions.** Two clients attached to the same session:
-everything typed in client A (left) appears live in client B (right),
-including the line injected from a third shell with the control CLI:
-
-![Two clients attached to one session](multiuser.png)
-
 **Window management from the command line.** This workspace was built
 entirely from another shell — panes opened with `new`, renamed with `rename`,
 re-tiled with `organize grid`, commands typed with `send` — while the attached
@@ -72,11 +101,6 @@ the UI language is Spanish, and `listar` works everywhere:
 entire scrollback — from another shell, pipe-clean UTF-8:
 
 ![Send and capture round-trip](cli-send-capture.png)
-
-**Bilingual CLI.** Every command and flag is accepted in English and in
-Spanish, and the help follows your configured language:
-
-![The CLI help in Spanish](cli-help.png)
 
 All captures use the classic Turbo Pascal palette. Every visible pane is a real
 PTY-backed terminal; the frames, menus and dialogs are drawn by the vendored
@@ -117,8 +141,8 @@ connections alive in the background under a name. `superterm --attach` (or
 
 ## Session menu
 
-The Sessions menu gathers detach, attach/manage, save, and the quick wizard.
-Accelerators and shortcuts are shown on the right of each entry.
+The Sessions menu gathers detach, attach/manage, new-session creation, and the
+quick wizard. Accelerators and shortcuts are shown on the right of each entry.
 
 ![The Sessions menu open](session-menu.png)
 

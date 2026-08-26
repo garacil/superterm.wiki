@@ -21,22 +21,21 @@ independent PTY-backed shells in one workspace.
 
 | Key | Action |
 | --- | --- |
-| `F2` | Vertical split, side by side |
-| `F3` | Horizontal split, stacked |
-| `Alt-F3` | Close the focused pane; exit when one remains |
+| `F2` / `F3` | Open a window without moving existing windows |
+| `Alt-F3` / `Alt-F4` | Close the focused pane; closing the last leaves an empty desktop |
 | `F6` / `F7` | Next / previous pane |
-| `F5` | Maximize or restore the focused window |
+| `Ctrl-Q f` | Give the focused pane the whole terminal, or restore the IDE |
+| `F5` | Send physical F5 to the focused pane |
 | `Ctrl-F5` | Move or resize the focused window |
 | `Alt-F9` | Minimize the focused window |
-| `Alt-F4` | Close the focused window |
-| `+` / `-` | Increase or decrease pane width |
-| `*` / `/` | Increase or decrease pane height |
-| `Ctrl-S` | Save the current session or template selection |
-| `Alt-X` | Exit and save when autosave is enabled |
-| `Alt-Q` | Exit without saving |
+| `Ctrl-Q` + arrows | Resize the focused pane |
+| `Ctrl-Q d` | Detach; panes and processes keep running |
+| `Ctrl-Q s` | Attach, create or close another named session |
+| `Ctrl-S` | Save a local layout/profile selection when not attached to a live session |
+| `Alt-X` | Exit this viewer; the last exiting viewer closes the live session |
 
-The same actions are available from the `Panels`, `Size`, `Templates`,
-`Windows`, `Sessions`, `Terminals`, `Session`, and `Help` menus.
+The same actions are available from the `Panes`, `Windows`, `Classes`,
+`Profiles`, `Sessions`, `Options`, `Clipboard`, and `Help` menus.
 
 ## Resize Behavior
 
@@ -118,21 +117,22 @@ the full bilingual reference.
 
 Sessions are named automatically at launch: `--session NAME`, else the
 active profile name, else `session`, adding `-2`/`-3` on collision.
-Detaching with the prefix + `d` is instant (no name dialog). Alt-X closes
-the session (the server saves `session.ini` first); Alt-Q closes it
-without saving; killing the client process leaves the session running.
+Detaching with the prefix + `d` is instant (no name dialog). `Alt-X` closes
+only that viewer while others remain and closes/removes the session when it is
+the final attached viewer. A lost connection or killed client is treated as a
+detach, so the live desktop remains available.
 `[session] server=detach` in the configuration restores the classic
 detach-only behaviour.
 
 ## Multi-User Sessions (3.0)
 
 Up to 8 clients can attach to the same session -- run `superterm --attach`
-from several terminals. Output is broadcast to everyone; opening, closing,
-renaming, focusing and re-tiling windows propagates live to every client;
-each pane runs at the smallest terminal size requested among the attached
-clients, tmux-style. A slow client briefly pauses output through flow
-control, and a stalled one is disconnected after a grace period so it can
-never block the session. Pre-3.0 clients still attach exclusively.
+from several terminals. Output, focus and every window operation are shared:
+there is one daemon-owned canonical desktop, never a different position or
+size per viewer. A smaller terminal clips or pads that desktop until an
+explicit physical resize changes the shared geometry. Fullscreen/maximize is
+capped to the smallest connected host at commit time. Bounded flow control
+disconnects a stalled viewer without blocking panes or the other clients.
 
 ## Detachable Sessions
 
@@ -144,7 +144,8 @@ exist. `superterm --list-sessions` prints them for scripts.
 
 ![The session picker listing live detached sessions](sessions.png)
 
-The Sessions menu gathers detach, attach/manage, save, and the quick wizard:
+The Sessions menu gathers detach, attach/manage, new-session/profile choice,
+and the quick wizard:
 
 ![The Sessions menu](session-menu.png)
 
@@ -180,10 +181,13 @@ user configuration as you choose it.
   rather than naming the terminal's. Turn it off if your terminal has a
   transparent background and you want it to show through.
 - **Autosave on exit**, **Autorestore on start**, **Contents while dragging**
-  and **Zoom transition (F5)** are the session and display toggles.
+  and **Zoom transition (`Ctrl-Q f`)** are the local-fallback and display
+  toggles.
 
-## Saving and Restoring
+## Live State and Fallback Restore
 
-User session state is stored in `~/.superterm/session.ini`. `Alt-X` exits with
-autosave enabled, while `Alt-Q` exits without saving. Configure `autorestore=1`
-when the saved session should be restored on startup.
+A detached live session already is its saved state: leave it and the next
+attach receives the exact panes, geometry, focus and contents still owned by
+the daemon. There are no separate "save and exit" or "exit without saving"
+commands. For a non-live local fallback, `~/.superterm/session.ini` stores the
+layout when autosave is enabled and `autorestore=1` restores it at startup.
