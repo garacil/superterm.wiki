@@ -40,8 +40,15 @@ starts locally and performs this ownership hand-off on its first detach.
 | `src/st_config.pas` | User settings, prefix key, palette, and paths |
 | `src/st_templates.pas` | Legacy INI and SQLite template loading |
 | `src/st_kbd.pas` | Custom keyboard driver (ESC timeout, CSI/SS3, mouse) |
-| `src/st_video.pas` | Wide terminal output, Unicode/truecolor cells, cursor restore |
+| `src/st_mouse.pas` | PTY/xterm and GNU/Linux virtual-console mouse selection |
+| `src/st_video.pas` | Wide renderer, nonblocking client output reactor, cursor restore |
 | `src/st_keys.pas` | FreeVision key codes to terminal escape sequences |
+| `src/st_cli.pas` | Bilingual control-command parser and daemon client |
+| `src/st_cli_help.pas` | Structured contextual CLI help and examples |
+| `src/st_clipboard.pas` | Ten-item client clipboard history and OSC 52 helpers |
+| `src/st_artbg.pas` | Desktop background artwork loading and layout |
+| `src/st_poll.pas` | Bounded `fpPoll` wait-set helper |
+| `src/st_cpu.pas` | Available-CPU detection for the daemon worker cap |
 | `src/st_debug.pas` | Optional runtime logging |
 
 ## Platform Layer
@@ -57,6 +64,13 @@ handling, debug thread identity, and dedicated-`sshd` service management:
 - **macOS** allocates it with BSD `openpty` + `login_tty` and reads process titles
   and cwd with `libproc`/`sysctl`. Free Pascal auto-defines `DARWIN` on a macOS
   host, so no special build flag is required.
+
+The `windows-support` branch adds a third native target: Windows 10 version
+1809 or newer, driving pane processes through ConPTY and the Windows console
+rather than WSL. It provides the local workspace; the fork-based detached
+daemon, multi-client sharing and the dedicated OpenSSH listener remain POSIX
+server features. A Windows machine can still attach to a GNU/Linux or macOS
+host with its ordinary `ssh` client.
 
 ## FreeVision Overlay
 
@@ -128,6 +142,33 @@ host SSH configuration and service remain untouched and may run alongside it.
 Closing the SSH channel drops only that client, while the session daemon and
 its PTYs remain alive. See [[SSH]] for the data flow, service boundary and
 supported authentication paths.
+
+## Client Presentation (5.2.2)
+
+The interactive client is event-driven. It waits on keyboard input, the session
+socket or local PTYs, and physical-output completion, instead of paying
+FreeVision's fixed 10 ms idle sleep; the short timeout survives only as a
+ceiling for cursor, layout, title and terminal-size timers.
+
+Runtime terminal output belongs to a dedicated reactor which opens `/dev/tty`
+independently in nonblocking mode and drains an 8 MiB bounded queue. Complete
+ANSI transactions stay indivisible and superseded framebuffer states coalesce
+into the latest one, so pane input, mouse handling, menus and detach remain
+responsive while the host terminal is not reading. Shutdown waits at most
+500 ms for that queue and never turns backpressure into an unbounded hang.
+
+Because POSIX `fork` preserves only the calling thread, the fork which creates
+a detached daemon quiesces this reactor first and restarts it only in the
+parent; no child inherits a `TThread` whose POSIX thread no longer exists.
+Optional zoom transitions keep a narrow ordered-frame lane so their show/hide
+sequence stays exact while ordinary frames still coalesce.
+
+This shape was selected rather than assumed. Four branches implemented client
+responsiveness differently — a threaded client, a daemon-first thin client with
+per-client mirrors and an isolated compositor, this event-driven single-reactor
+line, and the integration branch — and were compared on identical frozen
+behaviour contracts and one interleaved performance harness. The measured
+winner is the architecture documented above and the single base for later work.
 
 ## Session Boundary
 

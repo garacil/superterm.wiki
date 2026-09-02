@@ -40,8 +40,9 @@ detach/attach, the configurable prefix key, editable window titles, the wizard,
 language switching, and window controls. The legacy `[template.*]` and SQLite
 template paths are still covered by `template_test.py` and `sqlite_test.py`.
 
-The authoritative suite list is `TESTS` in `Makefile.in` (88 independent
-scripts in 4.2.1). It includes renderer-transition, shared-geometry,
+The authoritative suite list is `TESTS` in `Makefile.in` (107 independent
+scripts in 5.2.2, checked against `test/*_test.py` by `suite_manifest_test.py`
+so the inventory cannot drift). It includes renderer-transition, shared-geometry,
 multi-client stress, daemon identity, protocol bounds, and real isolated
 OpenSSH transport coverage in addition to the areas above. Run one focused
 script directly when developing, for example:

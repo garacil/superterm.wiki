@@ -1,10 +1,10 @@
-# SuperTerm 4.2.1 — screenshots and artwork
+# SuperTerm 5.2.2 — screenshots and artwork
 
 > **One live terminal workspace. Every SSH-capable screen.**
 
 ![SuperTerm connects from an ordinary interactive SSH client](ssh-anywhere.png)
 
-## Standard SSH access — 4.2.1
+## Standard SSH access — 5.2.2
 
 Any device with a normal interactive SSH client can open the SuperTerm UI. No
 SuperTerm package, plugin or custom network client is installed on that viewing
@@ -20,11 +20,11 @@ session engine used locally. Its configuration and host identity are isolated
 under `/etc/superterm/sshd`; it coexists with the host's ordinary SSH service.
 See [[SSH]] for the exact setup and security boundary.
 
-The contextual Spanish help in 4.2.1 exposes both sides directly: `ssh` for a
+The contextual Spanish help in 5.2.2 exposes both sides directly: `ssh` for a
 standard client and `servidor-ssh` for administration. Its quick examples
 include the portable client command:
 
-![The 4.2.1 help index with standard SSH access](cli-help.png)
+![The 5.2.2 help index with standard SSH access](cli-help.png)
 
 ## One live desktop, several viewers
 
@@ -35,7 +35,7 @@ same session model; OpenSSH provides the encrypted transport for the latter.
 
 ![Two clients attached to one session](multiuser.png)
 
-## The desktop — 4.2.1 capture set
+## The desktop — 5.2.2 capture set
 
 **A picture behind the windows.** Nine ship; your own drop into
 `~/.superterm/backgrounds/` and appear in the menu without rebuilding.

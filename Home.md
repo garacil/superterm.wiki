@@ -1,4 +1,4 @@
-# superterm 4.2.1
+# superterm 5.2.2
 
 **Project site: [www.superterm.org](https://www.superterm.org)**
 
@@ -7,13 +7,13 @@
 ![SuperTerm connects from an ordinary interactive SSH client](ssh-anywhere.png)
 
 `superterm` is a persistent, shared, multi-client terminal workspace for
-GNU/Linux and macOS, written in Free Pascal. It puts up to 16 real PTY-backed
-terminals inside a Turbo Vision-style desktop, then keeps that desktop alive
-in a session daemon so you can detach, reconnect, move to another screen, or
-work in it together.
+GNU/Linux, macOS and Windows, written in Free Pascal. It puts up to 16 real
+PTY-backed terminals inside a Turbo Vision-style desktop, then keeps that
+desktop alive in a session daemon so you can detach, reconnect, move to
+another screen, or work in it together.
 
 **If a device has an SSH client, it already has a SuperTerm client.** Release
-4.2.1 can publish the workspace through a separate instance of the host's
+5.2.2 can publish the workspace through a separate instance of the host's
 OpenSSH server. Nothing SuperTerm-specific is installed on the viewing device:
 
 ```sh
@@ -48,6 +48,38 @@ focus shared by every attached viewer.
 The newest release is always at
 [releases/latest](https://github.com/garacil/superterm/releases/latest), with
 x86_64 packages for Arch, Debian/Ubuntu, Fedora/RHEL and a portable tarball.
+
+### 5.2.2
+
+**One architecture, chosen by measurement.** Four branches were opened from the
+same commit and implemented client responsiveness and the surrounding
+architecture differently: a threaded client, a daemon-first thin client with
+per-client mirrors and an isolated compositor, the event-driven single-reactor
+line, and the integration branch which carried the result. They were judged
+against the same frozen behaviour contracts and the same interleaved
+performance harness, and the line with the best measured results was merged.
+From 5.2.2 there is one architecture to extend rather than four candidate
+designs.
+
+**The client is event-driven under terminal backpressure.** It no longer pays
+FreeVision's fixed 10 ms idle sleep: it waits on keyboard input, the session
+socket or local PTYs, and output completion. Runtime output belongs to a
+dedicated reactor with its own nonblocking `/dev/tty` descriptor and an 8 MiB
+bounded queue, so keyboard, mouse, menus and detach stay responsive even when
+the host terminal stops reading. Virtual-console mouse startup now uses the
+kernel `KDGETMODE` ioctl instead of guessing from `TERM`.
+
+**The build and the suite are rejection conditions.** Every Free Pascal
+warning, note and hint is fatal; the harness enforces one exact suite
+inventory and maps every suite to a frozen behaviour contract; and a permanent
+interleaved performance harness records latency, emitted bytes, changed cells
+and frame counts at 100x30, 200x50 and 400x100. The first measured parser
+optimisation took a 16 MiB probe from a 874 ms median to 195 ms.
+
+A pane recreated from a profile also survives `Ctrl-C` now: the command stops
+and the pane returns to a usable interactive shell instead of becoming an
+exited window. The attach protocol is unchanged at version 16, so 5.2.2 is not
+a compatibility break with 4.2.1.
 
 ### 4.2.1
 
@@ -236,7 +268,7 @@ where it was. The expanding outline is the optional transition.
 
 ![A SuperTerm workspace entering fullscreen](zoom-transition.gif)
 
-See the [4.2.1 changelog](https://github.com/garacil/superterm/blob/main/CHANGELOG.md#421---2026-08)
+See the [5.2.2 changelog](https://github.com/garacil/superterm/blob/main/CHANGELOG.md#522---2026-09)
 for every change. The current session protocol is exact and versioned; a client
 and incompatible live daemon refuse each other explicitly. Close live sessions
 before replacing the binary because detach deliberately keeps them running.

@@ -4,7 +4,7 @@
 
 ![SuperTerm connects from an ordinary interactive SSH client](ssh-anywhere.png)
 
-SuperTerm 4.2.1 can publish its interactive UI through a dedicated instance
+SuperTerm 5.2.2 can publish its interactive UI through a dedicated instance
 of the operating system's OpenSSH server. The viewing device needs only a
 normal interactive SSH client:
 
@@ -24,7 +24,7 @@ session engine as a local client. Detaching, closing the SSH terminal or losing
 the network removes that viewer, not the daemon or its PTY-backed panes.
 Reconnect to receive the live desktop as it now stands.
 
-![The 4.2.1 help index includes standard SSH access](cli-help.png)
+![The 5.2.2 help index includes standard SSH access](cli-help.png)
 
 ## What crosses the network
 

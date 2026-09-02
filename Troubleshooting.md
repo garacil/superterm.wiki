@@ -61,7 +61,7 @@ postconnect=tmux new -A -s main
 
 ## A Standard SSH Client Cannot Enter SuperTerm
 
-This is the optional **incoming** 4.2.1 service, distinct from an outbound SSH
+This is the optional **incoming** 5.2.2 service, distinct from an outbound SSH
 pane and from the host's ordinary SSH listener. Start with read-only checks:
 
 ```sh

@@ -22,7 +22,7 @@ Remote terminal requirements:
 - `openssh-client` for SSH connections.
 - `sshpass` only when password authentication is explicitly configured.
 
-Optional incoming access from a standard SSH client (4.2.1):
+Optional incoming access from a standard SSH client (5.2.2):
 
 - The operating system's OpenSSH server: `openssh-server` on Debian/Ubuntu;
   macOS already includes `/usr/sbin/sshd`.
@@ -80,7 +80,8 @@ offers only `None`.
 
 ### Upgrading from an earlier release
 
-The session protocol is exact and versioned (version 15 in 4.2.1). A client and
+The session protocol is exact and versioned (version 16 in 5.2.2, unchanged
+since 4.2.1, so those two interoperate). A client and
 daemon from incompatible builds refuse each other explicitly instead of
 misreading a changed cell or event format. Close every live session before
 replacing the binary; detach deliberately keeps it alive:
